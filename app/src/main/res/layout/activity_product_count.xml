@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ProductCountActivity">
+
+
+    <include layout="@layout/app_toolbar" android:id="@+id/my_toolbar1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        />
+
+    <include layout="@layout/scan_barcode_layout" android:id="@+id/editText_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/my_toolbar1"
+        />
+
+
+    <LinearLayout
+        android:id="@+id/progress_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/editText_layout"
+        >
+        <ProgressBar
+            android:id="@+id/save_progressBar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/totalQty_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/progress_layout"
+        android:background="@color/Gray300"
+        android:layout_marginTop="3dp">
+
+        <TextView
+            android:id="@+id/label1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:gravity="left"
+            android:text="Total Qty :"
+            android:textSize="10dp"
+            android:textStyle="bold"
+            />
+
+        <TextView
+            android:id="@+id/Total_Scan_Qty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_gravity="left"
+            android:layout_weight="1"
+            android:textSize="10dp"
+            android:textColor="@color/black"
+
+            />
+
+    </LinearLayout>
+
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/header_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/Teal800"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:textColor="@color/white"
+        android:layout_below="@id/totalQty_layout"
+        android:layout_marginTop="10dp"
+        android:layout_margin="5dp"
+        android:layout_marginEnd="5dp"
+        android:weightSum="100">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:layout_weight="1"    />
+        <TextView
+            android:id="@+id/header_prod_partno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Part No"
+            android:gravity="center"
+            android:lines="1"
+            android:padding="1dp"
+            android:textColor="@color/white"
+            android:textSize="10dp"
+            android:layout_weight="50" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:layout_weight="1"    />
+
+        <TextView
+            android:id="@+id/header_prod_lotno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Lot No"
+            android:gravity="center"
+            android:lines="1"
+            android:padding="1dp"
+            android:textColor="@color/white"
+            android:textSize="10dp"
+            android:layout_weight="22" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:layout_weight="1"    />
+
+        <TextView
+            android:id="@+id/header_prod_qty"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Qty"
+            android:lines="1"
+            android:padding="1dp"
+            android:gravity="right"
+            android:textColor="@color/white"
+            android:textSize="10dp"
+            android:layout_weight="15" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:layout_weight="1"    />
+
+        <TextView
+            android:id="@+id/header_prod_boxid"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Box#"
+            android:lines="1"
+            android:padding="1dp"
+            android:gravity="left"
+            android:textColor="@color/white"
+            android:textSize="10dp"
+            android:layout_weight="12" />
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/white"
+            android:layout_weight="1"    />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/header_layout"
+        android:layout_marginTop="0sp"
+        android:layout_margin="5dp"
+        android:layout_marginEnd="5dp" />
+
+</RelativeLayout>
