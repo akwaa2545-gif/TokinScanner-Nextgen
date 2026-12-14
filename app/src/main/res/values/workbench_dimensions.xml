@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <integer name="workbench_grid_fill">1</integer>
     <dimen name="workbench_header_height">48dp</dimen>
-    <dimen name="workbench_section_gap">5dp</dimen>
-    <dimen name="workbench_section_heading_height">27dp</dimen>
-    <dimen name="workbench_grid_padding">5dp</dimen>
-    <dimen name="workbench_tile_gap">6dp</dimen>
-    <dimen name="workbench_tile_height">82dp</dimen>
-    <dimen name="workbench_tile_icon_size">40dp</dimen>
+    <dimen name="workbench_setting_height">48dp</dimen>
+    <dimen name="workbench_section_heading_height">32dp</dimen>
+    <dimen name="workbench_grid_padding">10dp</dimen>
+    <dimen name="workbench_tile_gap">8dp</dimen>
+    <dimen name="workbench_tile_height">78dp</dimen>
+    <dimen name="workbench_tile_icon_size">47dp</dimen>
     <dimen name="workbench_tab_height">48dp</dimen>
 </resources>

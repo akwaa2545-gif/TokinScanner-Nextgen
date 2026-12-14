@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sungsan.thaiscannerv1.ScannerActionBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/my_toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ui_paper"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="6dp"
+    android:paddingVertical="6dp">
+
+    <FrameLayout
+        android:id="@+id/lot_home_action"
+        android:layout_width="90dp"
+        android:layout_height="48dp">
+
+        <ImageView
+            android:id="@+id/btn_home"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:paddingEnd="55dp"
+            android:background="@drawable/lot_action_button"
+            android:contentDescription="Home"
+            android:src="@drawable/ic_home" />
+
+        <TextView
+            android:id="@+id/txt_Home"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:layout_marginStart="39dp"
+            android:text="Home" />
+
+    </FrameLayout>
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <FrameLayout
+        android:layout_width="90dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="7dp">
+
+        <ImageView
+            android:id="@+id/btn_cLear"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:paddingEnd="55dp"
+            android:background="@drawable/lot_clear_button"
+            android:contentDescription="Clear"
+            android:src="@drawable/ui_broom" />
+
+        <TextView
+            android:id="@+id/txt_Clear"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:layout_marginStart="39dp"
+            android:text="Clear" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="90dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="7dp">
+
+        <ImageView
+            android:id="@+id/btn_save"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:paddingEnd="55dp"
+            android:background="@drawable/lot_save_button"
+            android:contentDescription="Save"
+            android:src="@drawable/ic_save" />
+
+        <TextView
+            android:id="@+id/txt_save"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:layout_marginStart="39dp"
+            android:text="Save"
+            android:textColor="@color/ui_paper" />
+
+    </FrameLayout>
+
+</com.sungsan.thaiscannerv1.ScannerActionBar>

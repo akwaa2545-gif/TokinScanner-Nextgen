@@ -1,5 +1,6 @@
 package com.sungsan.thaiscannerv1
 
+import android.animation.ValueAnimator
 import android.graphics.drawable.LayerDrawable
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import java.util.Locale
 class PickingAdapter(var pickingList: ArrayList<PickingList>) :
     RecyclerView.Adapter<PickingAdapter.PickViewHolder>() {
 
+    private var pulseShown = false
     private var latestPosition = RecyclerView.NO_POSITION
 
     class PickViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -22,6 +24,22 @@ class PickingAdapter(var pickingList: ArrayList<PickingList>) :
         val pk_RemainQty: TextView = itemView.findViewById(R.id.pk_RemainQty)
 
         private val values = listOf(pk_SeqNo, pk_LotNo, pk_ReqQty, pk_PickQty, pk_RemainQty)
+
+        private var pulse: ValueAnimator? = null
+
+        fun stopPulse() {
+            pulse?.cancel()
+            pulse = null
+        }
+
+        fun pulse(fill: android.graphics.drawable.Drawable, restingColor: Int) {
+            val startColor = ContextCompat.getColor(itemView.context, R.color.lot_pulse)
+            pulse = ValueAnimator.ofArgb(startColor, restingColor).apply {
+                duration = 520L
+                addUpdateListener { fill.setTint(it.animatedValue as Int) }
+                start()
+            }
+        }
 
         fun setValueColor(color: Int) {
             values.forEach { it.setTextColor(color) }
@@ -82,7 +100,7 @@ class PickingAdapter(var pickingList: ArrayList<PickingList>) :
         }
         val context = holder.itemView.context
         holder.pk_LotNo.contentDescription = lot.LotNo + ", " + context.getString(label)
-        val valueTint = if (completed) R.color.Teal800 else R.color.ui_error
+        val valueTint = if (completed) R.color.lot_complete else R.color.lot_open
         holder.setValueColor(ContextCompat.getColor(context, valueTint))
         val rowBackground = if (position == latestPosition) {
             R.drawable.pick_pack_last_lot_row
@@ -90,10 +108,21 @@ class PickingAdapter(var pickingList: ArrayList<PickingList>) :
             R.drawable.pick_pack_lot_row
         }
         val rowFill = if (completed) R.color.pick_pack_lot_complete_fill else R.color.pick_pack_lot_open_fill
+        holder.stopPulse()
         holder.itemView.setBackgroundResource(rowBackground)
         val background = holder.itemView.background.mutate() as LayerDrawable
-        background.findDrawableByLayerId(R.id.pick_pack_lot_fill)
-            .setTint(ContextCompat.getColor(context, rowFill))
+        val fill = background.findDrawableByLayerId(R.id.pick_pack_lot_fill)
+        val color = ContextCompat.getColor(context, rowFill)
+        fill.setTint(color)
+        if (position == latestPosition && !pulseShown && startupMotionEnabled(context)) {
+            pulseShown = true
+            holder.pulse(fill, color)
+        }
+    }
+
+    override fun onViewRecycled(holder: PickViewHolder) {
+        holder.stopPulse()
+        super.onViewRecycled(holder)
     }
 
     private fun quantity(value: Int): String = "%,d".format(Locale.US, value)

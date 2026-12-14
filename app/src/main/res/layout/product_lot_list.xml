@@ -9,41 +9,44 @@
         android:id="@+id/product_lot_cells"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:gravity="center_vertical"
-        android:minHeight="30dp"
+        android:minHeight="36dp"
         android:orientation="horizontal">
 
         <View style="@style/TokinCountPlpColumnDivider" />
 
-        <TextView
+        <com.sungsan.thaiscannerv1.ProductCountCell
             android:id="@+id/product_partno"
-            style="@style/TokinCountPlpCell"
-            android:layout_weight="37"
+            style="@style/TokinCountValue"
+            android:layout_weight="43"
             android:gravity="start|center_vertical" />
 
         <View style="@style/TokinCountPlpColumnDivider" />
 
-        <TextView
+        <com.sungsan.thaiscannerv1.ProductCountCell
             android:id="@+id/product_lotno"
-            style="@style/TokinCountPlpCell"
-            android:layout_weight="28"
-            android:gravity="start|center_vertical" />
+            style="@style/TokinCountValue"
+            android:layout_weight="25"
+            android:gravity="start|center_vertical"
+            android:textStyle="bold" />
 
         <View style="@style/TokinCountPlpColumnDivider" />
 
-        <TextView
+        <com.sungsan.thaiscannerv1.ProductCountCell
             android:id="@+id/product_qty"
-            style="@style/TokinCountPlpCell"
-            android:layout_weight="21"
-            android:gravity="end|center_vertical" />
+            style="@style/TokinCountValue"
+            android:layout_weight="18"
+            android:gravity="end|center_vertical"
+            android:textStyle="bold" />
 
         <View style="@style/TokinCountPlpColumnDivider" />
 
-        <TextView
+        <com.sungsan.thaiscannerv1.ProductCountCell
             android:id="@+id/product_boxid"
-            style="@style/TokinCountPlpCell"
+            style="@style/TokinCountValue"
             android:layout_weight="14"
-            android:gravity="center" />
+            android:gravity="center_horizontal|center_vertical" />
 
         <View style="@style/TokinCountPlpColumnDivider" />
     </LinearLayout>

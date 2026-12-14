@@ -98,8 +98,8 @@ abstract class ScannerActivity : AppCompatActivity() {
         }
     }
 
-    protected fun fitLotTable(rowCount: Int, footerId: Int) {
-        val expanded = rowCount >= 12 && resources.configuration.screenHeightDp < 560
+    protected fun fitLotTable(rowCount: Int, footerId: Int, expandAt: Int = 12) {
+        val expanded = rowCount >= expandAt && resources.configuration.screenHeightDp < 560
         if (expanded == expandedLotTable) return
         expandedLotTable = expanded
 

@@ -53,11 +53,22 @@ android {
                     .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
                     .forEach { output ->
                         //val outputFileName = "${app_name} V${variant.versionName}-${variant.versionCode}.apk"
-                        val outputFileName = "${app_name} V${variant.versionName}.apk"
+                        val outputFileName = if (variant.buildType.name == "nextgen") {
+                            "Tokin-NextGen.apk"
+                        } else {
+                            "${app_name} V${variant.versionName}.apk"
+                        }
                         output.outputFileName = outputFileName
                     }
             }
 
+        }
+        // Independent installation alongside the original scanner on the same handheld.
+        create("nextgen") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".nextgen"
+            versionNameSuffix = "-nextgen"
+            matchingFallbacks += "release"
         }
     }
     compileOptions {

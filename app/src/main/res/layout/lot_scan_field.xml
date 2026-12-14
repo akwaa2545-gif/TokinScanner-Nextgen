@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/editText_layout"
+    style="@style/LotScanPanel">
+
+    <TextView
+        android:id="@+id/label1"
+        style="@style/LotScanLabel"
+        android:labelFor="@id/EditTextBarcode"
+        android:text="Scan here :" />
+
+    <EditText
+        android:id="@+id/EditTextBarcode"
+        style="@style/LotScanInput"
+        android:layout_width="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

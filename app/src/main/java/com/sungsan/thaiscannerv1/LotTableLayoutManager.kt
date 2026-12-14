@@ -18,9 +18,8 @@ internal class LotTableLayoutManager(
     private val metrics = context.resources.displayMetrics
     private val divider = dp(1)
     private val compactCellHeight = dp(12)
-    private val compactCountHeight = dp(15)
-    private val normalCellHeight = dp(19)
-    private val normalCountHeight = dp(30)
+    private val normalCellHeight = dp(36)
+    private val normalCountHeight = dp(36)
     private val normalPadding = dp(4)
 
     override fun measureChildWithMargins(child: View, widthUsed: Int, heightUsed: Int) {
@@ -35,11 +34,13 @@ internal class LotTableLayoutManager(
 
     private fun fitPickingRow(row: ViewGroup, rowBudget: Int) {
         val minHeight = (rowBudget - divider).coerceIn(compactCellHeight, normalCellHeight)
-        val compact = minHeight < normalCellHeight
+        val compact = minHeight < dp(23)
         row.children.filterIsInstance<TextView>().forEach { cell ->
+            // TextView and View each keep a minimum from the original XML style.
+            if (cell.minimumHeight != minHeight) cell.minimumHeight = minHeight
             if (cell.minHeight != minHeight) cell.minHeight = minHeight
-            setTextSize(cell, if (compact) 11f else 12f)
-            val start = if (compact) dp(2) else if (cell.id == R.id.pk_LotNo) dp(8) else normalPadding
+            setTextSize(cell, if (minHeight <= dp(16)) 11f else if (compact) 12f else 13f)
+            val start = if (compact) dp(2) else if (cell.id == R.id.pk_LotNo) dp(5) else normalPadding
             val end = if (compact) dp(2) else normalPadding
             if (cell.paddingStart != start || cell.paddingEnd != end) {
                 cell.setPaddingRelative(start, cell.paddingTop, end, cell.paddingBottom)
@@ -48,18 +49,25 @@ internal class LotTableLayoutManager(
     }
 
     private fun fitCountRow(row: ViewGroup, rowBudget: Int) {
-        val padding = ((rowBudget - dp(18)) / 2).coerceIn(0, normalPadding)
         val dividerLabel = row.findViewById<TextView>(R.id.divider_label)
         if (dividerLabel != null) {
+            dividerLabel.includeFontPadding = false
+            val padding = ((rowBudget - dividerLabel.lineHeight) / 2).coerceIn(0, normalPadding)
             setVerticalPadding(dividerLabel, padding)
             return
         }
         val cells = row.findViewById<ViewGroup>(R.id.product_lot_cells) ?: return
-        val minHeight = (rowBudget - divider).coerceIn(compactCountHeight, normalCountHeight)
+        // Center the text in the allotted row. Padding on top of a wrapped label
+        // used to force every row past its budget on the BT-A500.
+        val minHeight = (rowBudget - divider).coerceIn(0, normalCountHeight)
         if (cells.minimumHeight != minHeight) cells.minimumHeight = minHeight
-        cells.children.filterIsInstance<TextView>().forEach {
-            setVerticalPadding(it, padding)
-            setTextSize(it, if (rowBudget < dp(23)) 11f else 13f)
+        val size = when {
+            minHeight >= dp(24) -> 13
+            minHeight >= dp(20) -> 12
+            else -> 11
+        }
+        cells.children.filterIsInstance<ProductCountCell>().forEach { cell ->
+            cell.rowSizeSp = size
         }
     }
 

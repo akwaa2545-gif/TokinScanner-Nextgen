@@ -6,6 +6,11 @@
             <stroke android:width="2dp" android:color="@color/ui_primary" />
         </shape>
     </item>
-    <item android:state_selected="true" android:drawable="@color/ui_surface" />
+    <item android:state_selected="true">
+        <shape>
+            <gradient android:angle="270" android:startColor="#E9F3FF"
+                android:centerColor="#F9FBFF" android:endColor="#FFFFFF" />
+        </shape>
+    </item>
     <item android:drawable="@color/ui_paper" />
 </selector>

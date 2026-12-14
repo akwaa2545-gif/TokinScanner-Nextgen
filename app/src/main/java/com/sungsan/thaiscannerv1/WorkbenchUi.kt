@@ -3,7 +3,6 @@ package com.sungsan.thaiscannerv1
 import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
-import android.widget.Button
 import android.widget.CheckBox
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -11,22 +10,24 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import com.google.android.material.button.MaterialButton
 
 internal object WorkbenchUi {
     fun bind(activity: MainActivity) {
+        val bars = WorkbenchBars(activity)
         val workbench = activity.findViewById<View>(R.id.workbench_pane)
         val options = activity.findViewById<View>(R.id.workbench_options_pane)
         val workbenchHeader = activity.findViewById<View>(R.id.appbar_layout)
         val optionsHeader = activity.findViewById<View>(R.id.workbench_options_title)
         val scroll = activity.findViewById<ScrollView>(R.id.workbench_scroll)
-        val workbenchTab = activity.findViewById<Button>(R.id.workbench_tab)
-        val optionsTab = activity.findViewById<Button>(R.id.workbench_options_tab)
+        val workbenchTab = activity.findViewById<MaterialButton>(R.id.workbench_tab)
+        val optionsTab = activity.findViewById<MaterialButton>(R.id.workbench_options_tab)
         val area = activity.findViewById<View>(R.id.workbench_area)
         val location = activity.findViewById<TextView>(R.id.workbench_location)
         val locationGroup = activity.findViewById<RadioGroup>(R.id.radioGrp)
         val samePart = activity.findViewById<CheckBox>(R.id.cb_SamePartNo)
         val optionsSamePart = activity.findViewById<CheckBox>(R.id.workbench_options_same_part)
-        val activeColor = activity.getColor(R.color.ui_primary)
+        val activeColor = activity.getColor(R.color.workbench_active)
         val inactiveColor = activity.getColor(R.color.ui_muted)
 
         restoreAndSaveSettings(activity, locationGroup, samePart)
@@ -50,6 +51,7 @@ internal object WorkbenchUi {
             optionsHeader.isVisible = open
             updateTab(workbenchTab, !open, activeColor, inactiveColor)
             updateTab(optionsTab, open, activeColor, inactiveColor)
+            bars.select(open)
             scroll.scrollTo(0, 0)
         }
 
@@ -57,7 +59,7 @@ internal object WorkbenchUi {
         workbenchTab.setOnClickListener { showOptions(false) }
         optionsTab.setOnClickListener { showOptions(true) }
         optionsSamePart.setOnCheckedChangeListener { _, checked -> samePart.isChecked = checked }
-        activity.findViewById<Button>(R.id.workbench_options_exit).setOnClickListener {
+        activity.findViewById<View>(R.id.workbench_options_exit).setOnClickListener {
             activity.findViewById<View>(R.id.cardView_Exit).performClick()
         }
         showOptions(false)
@@ -86,10 +88,11 @@ internal object WorkbenchUi {
         }
     }
 
-    private fun updateTab(tab: Button, selected: Boolean, activeColor: Int, inactiveColor: Int) {
+    private fun updateTab(tab: MaterialButton, selected: Boolean, activeColor: Int, inactiveColor: Int) {
         val color = if (selected) activeColor else inactiveColor
         tab.isSelected = selected
         tab.setTextColor(color)
-        tab.compoundDrawableTintList = ColorStateList.valueOf(color)
+        tab.paint.isFakeBoldText = selected
+        tab.iconTint = ColorStateList.valueOf(color)
     }
 }

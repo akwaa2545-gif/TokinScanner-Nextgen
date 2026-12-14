@@ -2,10 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/ui_line"
+    android:background="@color/lot_line"
     android:baselineAligned="false"
     android:orientation="horizontal"
-    android:padding="1dp">
+    android:paddingHorizontal="1dp"
+    android:paddingTop="1dp">
 
         <LinearLayout
             style="@style/PickPackDetailCard"

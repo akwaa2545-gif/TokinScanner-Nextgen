@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lot_ink">#142D4A</color>
+    <color name="lot_line">#CCD7E5</color>
+    <color name="lot_surface">#EEF3F9</color>
+    <color name="lot_accent">#155EBB</color>
+    <color name="lot_pulse">#B7D9FF</color>
+    <color name="lot_open">#A92335</color>
+    <color name="lot_complete">#00604B</color>
+    <color name="lot_clear">#983A38</color>
+    <color name="lot_home">#1A3C68</color>
+    <color name="lot_save">#1456AE</color>
+    <color name="lot_ready">#12805F</color>
+    <color name="lot_table_blue">#244E82</color>
+    <color name="lot_progress_active">#64CBED</color>
+    <color name="lot_progress_done">#62D9AD</color>
+
+    <style name="LotScanPanel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="LotScanLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/lot_ink</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="LotScanInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:background">@drawable/lot_input_outline</item>
+        <item name="android:drawableStart">@drawable/lot_barcode</item>
+        <item name="android:drawableTint">@color/lot_barcode_tint</item>
+        <item name="android:drawablePadding">7dp</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:hint">Scan barcode here</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/lot_ink</item>
+        <item name="android:textColorHint">#4B617B</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+</resources>

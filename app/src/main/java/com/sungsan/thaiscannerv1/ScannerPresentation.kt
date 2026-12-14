@@ -144,11 +144,13 @@ class ScannerActionBar @JvmOverloads constructor(
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        val ink = ContextCompat.getColor(context, R.color.ui_ink)
+        val lotScreen = findViewById<View>(R.id.lot_home_action) != null
+        val ink = ContextCompat.getColor(context, if (lotScreen) R.color.lot_home else R.color.ui_ink)
+        val clear = if (lotScreen) ContextCompat.getColor(context, R.color.lot_clear) else ink
         val white = ContextCompat.getColor(context, R.color.ui_paper)
         actions = listOf(
             Action(findViewById(R.id.btn_home), findViewById(R.id.txt_Home), ink),
-            Action(findViewById(R.id.btn_cLear), findViewById(R.id.txt_Clear), ink),
+            Action(findViewById(R.id.btn_cLear), findViewById(R.id.txt_Clear), clear),
             Action(findViewById(R.id.btn_save), findViewById(R.id.txt_save), white),
         )
     }

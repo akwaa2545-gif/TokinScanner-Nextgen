@@ -4,46 +4,17 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ui_surface"
+    android:background="@color/lot_surface"
     android:orientation="vertical"
     tools:context=".FG_Picking">
 
     <include
         android:id="@+id/workflow_header"
-        layout="@layout/workflow_header"
+        layout="@layout/lot_request_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="10dp"
-        android:background="@drawable/ui_panel"
-        android:orientation="vertical"
-        android:paddingHorizontal="7dp"
-        android:paddingVertical="4dp">
-
-        <com.sungsan.thaiscannerv1.ScanStatusView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-            <LinearLayout
-                android:id="@+id/editText_layout"
-                style="@style/PickPackScanRow">
-
-                    <TextView
-                        android:id="@+id/label1"
-                        style="@style/PickPackScanLabel"
-                        android:labelFor="@id/EditTextBarcode"
-                        android:text="Scan here :" />
-
-                    <EditText
-                        android:id="@+id/EditTextBarcode"
-                        style="@style/PickPackScanInput" />
-            </LinearLayout>
-    </LinearLayout>
+    <include layout="@layout/lot_scan_field" />
 
     <LinearLayout
         android:id="@+id/progress_layout"
@@ -65,13 +36,13 @@
         layout="@layout/pick_pack_request_summary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginEnd="10dp" />
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="0dp"
+        android:layout_marginEnd="6dp" />
 
     <LinearLayout
-        style="@style/PickPackDetailStrip"
-        android:layout_marginTop="1dp">
+        android:id="@+id/lot_part_strip"
+        style="@style/PickPackDetailStrip">
 
         <LinearLayout
             style="@style/PickPackDetailCard"
@@ -123,23 +94,33 @@
         layout="@layout/pick_pack_lot_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="7dp"
-        android:layout_marginEnd="10dp" />
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="6dp" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/pk_recyclerView"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="3dp"
-        android:layout_weight="1"
-        android:background="@color/ui_paper" />
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="2dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/pk_recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageView
+            android:id="@+id/lot_empty"
+            android:layout_width="112dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/lot_empty" />
+    </FrameLayout>
 
     <include
         android:id="@+id/packing_toolbar"
-        layout="@layout/app_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        layout="@layout/lot_toolbar" />
 </LinearLayout>

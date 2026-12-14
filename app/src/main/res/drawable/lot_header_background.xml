@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/workbench_header" />
+    <item android:width="80dp" android:right="65dp" android:gravity="right|fill_vertical"
+        android:drawable="@drawable/lot_stripes" />
+</layer-list>

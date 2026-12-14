@@ -16,8 +16,6 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import java.text.NumberFormat
 import kotlin.properties.Delegates
@@ -51,6 +49,7 @@ class ProductCountActivity : ScannerActivity() {
     private var backToHomeFlg: Boolean = false
     private var totalQty by Delegates.notNull<Int>()
     private lateinit var txt_totalQty:TextView
+    private lateinit var countLayout: ProductCountLayout
 
     @RequiresApi(Build.VERSION_CODES.O)
     @SuppressLint("MissingInflatedId")
@@ -59,11 +58,7 @@ class ProductCountActivity : ScannerActivity() {
         enableEdgeToEdge()
 
         setContentView(R.layout.activity_product_count)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        countLayout = ProductCountLayout(findViewById(R.id.main))
 
         //==========================================================
 
@@ -358,9 +353,13 @@ class ProductCountActivity : ScannerActivity() {
             val isDivider = prod_LotNo.startsWith("BOX-")
             newArray.add(ProductList(prod_PartNo, prod_LotNo, prod_PkgID, prod_Qty, isDivider))
         }
-        fitLotTable(newArray.size, R.id.my_toolbar1)
-        recyclerView.adapter = ProductAdapter(newArray)
+        showCountRows()
+    }
 
+    private fun showCountRows() {
+        fitLotTable(newArray.size, R.id.my_toolbar1, expandAt = 8)
+        countLayout.fit(newArray.size)
+        recyclerView.adapter = ProductAdapter(newArray)
     }
 
     //=========================================================================================
@@ -434,8 +433,7 @@ class ProductCountActivity : ScannerActivity() {
         rowCnt = 0
         totalQty = 0
         txt_totalQty.text = formatIntWithCommas(totalQty)
-        fitLotTable(newArray.size, R.id.my_toolbar1)
-        recyclerView.adapter = ProductAdapter(newArray)
+        showCountRows()
         buttonAllow()
         Sound("Done")
         val EditTextBarcode = findViewById<EditText>(R.id.EditTextBarcode)

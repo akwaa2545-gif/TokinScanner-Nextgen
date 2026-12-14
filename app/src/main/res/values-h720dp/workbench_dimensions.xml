@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep the six tiles close together on extra-tall phone displays. -->
+    <integer name="workbench_grid_fill">0</integer>
+    <dimen name="workbench_tile_height">138dp</dimen>
+</resources>

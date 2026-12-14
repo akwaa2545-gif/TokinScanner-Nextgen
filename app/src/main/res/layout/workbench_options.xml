@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/workbench_options_pane"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -10,26 +11,22 @@
         android:id="@+id/radio_option"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="@color/ui_line"
+        android:background="#E2E8F0"
         android:orientation="vertical"
-        android:paddingVertical="1dp">
+        android:paddingBottom="1dp">
 
         <TextView
             android:id="@+id/using_at"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityHeading="true"
-            android:background="@color/ui_paper"
-            android:drawableStart="@drawable/ic_info_outline"
-            android:drawablePadding="8dp"
-            android:drawableTint="@color/ui_primary"
+            android:background="@color/workbench_surface"
             android:fontFamily="@font/lato_regular"
             android:gravity="center_vertical"
-            android:minHeight="44dp"
+            android:minHeight="@dimen/workbench_section_heading_height"
             android:paddingHorizontal="14dp"
             android:text="Work area"
-            android:textColor="@color/ui_ink"
+            android:textColor="@color/workbench_ink"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -38,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
-            android:background="@color/ui_line"
+            android:background="#E2E8F0"
             android:orientation="vertical">
 
             <RadioButton
@@ -46,13 +43,15 @@
                 android:saveEnabled="false"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/ui_paper"
-                android:buttonTint="@color/ui_primary"
+                android:background="@drawable/workbench_area_choice"
+                android:foreground="?attr/selectableItemBackground"
+                app:buttonTint="@color/workbench_radio_tint"
                 android:fontFamily="@font/lato_regular"
-                android:minHeight="48dp"
+                android:minHeight="@dimen/workbench_setting_height"
                 android:paddingStart="10dp"
+                android:drawablePadding="8dp"
                 android:text="Production"
-                android:textColor="@color/ui_ink"
+                android:textColor="@color/workbench_ink"
                 android:textSize="16sp" />
 
             <RadioButton
@@ -61,13 +60,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:background="@color/ui_paper"
-                android:buttonTint="@color/ui_primary"
+                android:background="@drawable/workbench_area_choice"
+                android:foreground="?attr/selectableItemBackground"
+                app:buttonTint="@color/workbench_radio_tint"
                 android:fontFamily="@font/lato_regular"
-                android:minHeight="48dp"
+                android:minHeight="@dimen/workbench_setting_height"
                 android:paddingStart="10dp"
+                android:drawablePadding="8dp"
                 android:text="QA"
-                android:textColor="@color/ui_ink"
+                android:textColor="@color/workbench_ink"
                 android:textSize="16sp" />
 
             <RadioButton
@@ -76,13 +77,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
-                android:background="@color/ui_paper"
-                android:buttonTint="@color/ui_primary"
+                android:background="@drawable/workbench_area_choice"
+                android:foreground="?attr/selectableItemBackground"
+                app:buttonTint="@color/workbench_radio_tint"
                 android:fontFamily="@font/lato_regular"
-                android:minHeight="48dp"
+                android:minHeight="@dimen/workbench_setting_height"
                 android:paddingStart="10dp"
+                android:drawablePadding="8dp"
                 android:text="W/H"
-                android:textColor="@color/ui_ink"
+                android:textColor="@color/workbench_ink"
                 android:textSize="16sp" />
         </RadioGroup>
     </LinearLayout>
@@ -90,25 +93,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="@color/ui_line"
+        android:background="#E2E8F0"
         android:orientation="vertical"
         android:paddingVertical="1dp">
 
         <android.widget.CheckBox
             android:id="@+id/workbench_options_same_part"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/ui_paper"
-            android:button="@drawable/ui_workbench_check"
-            android:buttonTint="@null"
-            android:fontFamily="@font/lato_regular"
-            android:minHeight="48dp"
-            android:paddingStart="10dp"
-            android:saveEnabled="false"
-            android:text="Same Part No Only"
-            android:textColor="@color/ui_ink"
-            android:textSize="16sp" />
+            style="@style/Widget.Tokin.SamePart" />
 
         <android.widget.Button style="@android:style/Widget.Material.Button.Borderless"
             android:id="@+id/workbench_options_exit"
@@ -119,15 +110,15 @@
             android:backgroundTint="@null"
             android:drawableStart="@drawable/ic_exit_from_app"
             android:drawablePadding="10dp"
-            android:drawableTint="@color/DeepOrange500"
+            android:drawableTint="@color/workbench_exit"
             android:fontFamily="@font/lato_regular"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="start|center_vertical"
-            android:minHeight="48dp"
+            android:minHeight="@dimen/workbench_setting_height"
             android:paddingHorizontal="14dp"
             android:text="Exit"
             android:textAllCaps="false"
-            android:textColor="@color/ui_ink"
+            android:textColor="@color/workbench_ink"
             android:textSize="16sp" />
     </LinearLayout>
 </LinearLayout>
