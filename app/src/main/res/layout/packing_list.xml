@@ -1,105 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:weightSum="100"
-    android:background="@color/white"
-    android:textColor="@color/black"
+    android:background="@drawable/pick_pack_lot_row"
+    android:divider="@drawable/pick_pack_column_divider"
     android:gravity="center_vertical"
-    android:layout_marginTop="0dp"
-    android:layout_marginLeft="5dp"
-    android:layout_marginEnd="5dp">
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:layout_weight="1"    />
+    android:orientation="horizontal"
+    android:paddingBottom="1dp"
+    android:showDividers="middle">
 
     <TextView
         android:id="@+id/pk_SeqNo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:lines="1"
-
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:background="@color/transparent"
-        android:textSize="10dp"
-        android:layout_weight="10" />
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:layout_weight="1"    />
+        style="@style/PickPackLotCell"
+        android:layout_weight="10"
+        android:gravity="center_horizontal|center_vertical" />
 
     <TextView
         android:id="@+id/pk_LotNo"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:lines="1"
-
-        android:background="@color/transparent"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="10dp"
-        android:layout_weight="25" />
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:layout_weight="1"    />
+        style="@style/PickPackLotCell"
+        android:layout_weight="29"
+        android:gravity="start|center_vertical"
+        android:paddingStart="8dp" />
 
     <TextView
         android:id="@+id/pk_ReqQty"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:lines="1"
-
-        android:background="@color/transparent"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="10dp"
-        android:layout_weight="20" />
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:layout_weight="1"    />
+        style="@style/PickPackLotCell"
+        android:layout_weight="21"
+        android:gravity="end|center_vertical" />
 
     <TextView
         android:id="@+id/pk_PickQty"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:lines="1"
-
-        android:background="@color/transparent"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="10dp"
-        android:layout_weight="20" />
-    <View
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:background="@color/white"
-        android:layout_weight="1"    />
+        style="@style/PickPackLotCell"
+        android:layout_weight="21"
+        android:gravity="end|center_vertical" />
 
     <TextView
         android:id="@+id/pk_RemainQty"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:lines="1"
-
-        android:background="@color/transparent"
-        android:gravity="center"
-        android:textColor="@color/black"
-        android:textSize="10dp"
-        android:layout_weight="20" />
-
-
+        style="@style/PickPackLotCell"
+        android:layout_weight="19"
+        android:gravity="end|center_vertical" />
 </LinearLayout>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pick_pack_table_header">#EAF2FC</color>
+    <color name="pick_pack_lot_open_fill">#FBEAEC</color>
+    <color name="pick_pack_lot_complete_fill">#E5F4EC</color>
+    <color name="pick_pack_latest_lot_accent">#24578B</color>
+
+    <string name="pick_pack_lot_pending">Not scanned yet</string>
+    <string name="pick_pack_lot_partial">Partly scanned</string>
+    <string name="pick_pack_lot_done">Done</string>
+
+    <item name="pick_pack_previous_lots" type="id" />
+
+    <style name="PickPackScanRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="PickPackScanLabel">
+        <item name="android:layout_width">68dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="PickPackScanInput">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/ui_scan_field</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:hint">Scan barcode here</item>
+        <item name="android:minHeight">28dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textColorHint">@color/ui_muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="PickPackDetailStrip">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:layout_marginEnd">10dp</item>
+        <item name="android:background">@color/ui_line</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">1dp</item>
+    </style>
+
+    <style name="PickPackDetailCard">
+        <item name="android:background">@color/ui_paper</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="PickPackDetailLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/ui_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="PickPackDetailValue">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:hint">—</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textColorHint">@color/ui_muted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="PickPackLotCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minHeight">19dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="PickPackColumnHeading" parent="PickPackLotCell">
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">27dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

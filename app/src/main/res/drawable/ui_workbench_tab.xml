@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/ui_paper" />
+            <stroke android:width="2dp" android:color="@color/ui_primary" />
+        </shape>
+    </item>
+    <item android:state_selected="true" android:drawable="@color/ui_surface" />
+    <item android:drawable="@color/ui_paper" />
+</selector>

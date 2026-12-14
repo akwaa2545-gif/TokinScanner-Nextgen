@@ -15,11 +15,9 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.text.NumberFormat
 import kotlin.properties.Delegates
@@ -89,7 +87,6 @@ class ProductCountActivity : ScannerActivity() {
             db.clearTable(1)
             rowCnt = 0;
         } catch (ex: Exception) {
-            Sound("Error")
             Dialog("ERROR!", ("Error!: Delete table fail " + ex.message.toString()), 1)
         }
 
@@ -222,7 +219,7 @@ class ProductCountActivity : ScannerActivity() {
                             buttonAllow()
 
                             //===== Recyclerview =====================================
-                            recyclerView.layoutManager = LinearLayoutManager(this)
+                            recyclerView.layoutManager = LotTableLayoutManager(this, counting = true)
                             recyclerView.setHasFixedSize(true)
                             displayProductList()
                             txt_totalQty.text = formatIntWithCommas(totalQty)
@@ -325,12 +322,10 @@ class ProductCountActivity : ScannerActivity() {
                     }
                     //=================================================
                 } else {
-                    Sound("Error")
                     MyStr = "Failed to connect to SQL Server"
                     Dialog("Error!", MyStr, 1)
                 }
             } catch (ex: Exception) {
-                Sound("Error")
                 Dialog("ERROR!", "Error!! " + ex.message.toString(), 1)
             } finally {
                 conn!!.close()
@@ -363,15 +358,13 @@ class ProductCountActivity : ScannerActivity() {
             val isDivider = prod_LotNo.startsWith("BOX-")
             newArray.add(ProductList(prod_PartNo, prod_LotNo, prod_PkgID, prod_Qty, isDivider))
         }
+        fitLotTable(newArray.size, R.id.my_toolbar1)
         recyclerView.adapter = ProductAdapter(newArray)
 
     }
 
     //=========================================================================================
     private fun Sound(SoundOpt: String) {
-        if (SoundOpt == "Error") {
-            mp = MediaPlayer.create(this, R.raw.error)
-        }
         if (SoundOpt == "Done") {
             mp = MediaPlayer.create(this, R.raw.work_fine)
         }
@@ -382,10 +375,8 @@ class ProductCountActivity : ScannerActivity() {
     }
 
     private fun Dialog(Title: String, Message: String, Opt: Int) {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage("$Message")
-        builder.setTitle("$Title")
-        builder.setCancelable(false)
+        val notice = ScannerNotice(this, Title, Message, scannerNoticeTone(Title, confirmation = Opt != 1))
+        val builder = notice.builder
         if (Opt == 1) {
             builder.setNegativeButton("OK") { dialog, which ->
                 dialog.cancel()
@@ -404,8 +395,7 @@ class ProductCountActivity : ScannerActivity() {
                 dialog.dismiss()
             }
         }
-        val alertDialog = builder.create()
-        alertDialog.show()
+        notice.show()
 
     }
 
@@ -444,6 +434,7 @@ class ProductCountActivity : ScannerActivity() {
         rowCnt = 0
         totalQty = 0
         txt_totalQty.text = formatIntWithCommas(totalQty)
+        fitLotTable(newArray.size, R.id.my_toolbar1)
         recyclerView.adapter = ProductAdapter(newArray)
         buttonAllow()
         Sound("Done")

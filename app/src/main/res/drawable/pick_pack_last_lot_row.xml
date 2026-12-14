@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@id/pick_pack_lot_fill" android:drawable="@color/pick_pack_lot_open_fill" />
+    <item
+        android:drawable="@color/pick_pack_latest_lot_accent"
+        android:gravity="start|fill_vertical"
+        android:width="3dp" />
+    <item android:height="1dp" android:gravity="bottom" android:drawable="@color/ui_line" />
+</layer-list>

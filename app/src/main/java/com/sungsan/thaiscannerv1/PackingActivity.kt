@@ -13,12 +13,10 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.Locale
 import kotlin.properties.Delegates
@@ -100,7 +98,6 @@ class PackingActivity : ScannerActivity() {
             db.clearTable(1)
             rowCnt = 0
         } catch (ex: Exception) {
-            Sound("Error")
             Dialog("ERROR!", ("Error!: Delete table fail " + ex.message.toString()), 1)
         }
 
@@ -303,7 +300,7 @@ class PackingActivity : ScannerActivity() {
                             tv_total_lot!!.text = if (LotCnt > 1) "($LotCnt Lots)" else "($LotCnt Lot)"
 
                             //===== Recyclerview =====================================
-                            recyclerView.layoutManager = LinearLayoutManager(this)
+                            recyclerView.layoutManager = LotTableLayoutManager(this)
                             recyclerView.setHasFixedSize(true)
                             displayPickingList()
                             EditTextBarcode.text.clear()
@@ -445,7 +442,8 @@ class PackingActivity : ScannerActivity() {
                             // Only update display AFTER successful save
                             //====================================================================
                             tv_ttl_pickqty!!.text = "%,d".format(Locale.US, TotalPickQTy)
-                            if (TotalPickQTy == TotalQTy) {
+                            val completed = TotalPickQTy == TotalQTy
+                            if (completed) {
                                 tv_ttl_pickqty!!.setTextColor(Color.parseColor(Teal800))
                                 ScanCompleted()
                             } else {
@@ -453,13 +451,13 @@ class PackingActivity : ScannerActivity() {
                             }
 
                             //===== Recyclerview =====================================
-                            recyclerView.layoutManager = LinearLayoutManager(this)
+                            recyclerView.layoutManager = LotTableLayoutManager(this)
                             recyclerView.setHasFixedSize(true)
                             displayPickingList()
                             EditTextBarcode.text.clear()
                             EditTextBarcode.requestFocus()
                             buttonAllow()
-                            playScanAccepted()
+                            playScanAccepted(completed)
                             return@OnKeyListener true
                         }
 
@@ -559,13 +557,11 @@ class PackingActivity : ScannerActivity() {
 
                     //=================================================
                 } else {
-                    Sound("Error")
                     MyStr = "Failed to connect to SQL Server"
                     Dialog("Error!", MyStr,1)
                 }
             }
             catch (ex: Exception) {
-                Sound("Error")
                 Dialog("ERROR!","Error!! x " + ex.message.toString(),1)
             }
             finally {
@@ -589,9 +585,6 @@ class PackingActivity : ScannerActivity() {
 
     private  fun Sound(SoundOpt:String)
     {
-        if (SoundOpt == "Error") {
-            mp = MediaPlayer.create(this, R.raw.error)
-        }
         if (SoundOpt == "Done") {
             mp = MediaPlayer.create(this, R.raw.work_fine)
         }
@@ -602,10 +595,8 @@ class PackingActivity : ScannerActivity() {
     }
 
     private fun Dialog(Title:String, Message: String,Opt:Int) {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage("$Message")
-        builder.setTitle("$Title")
-        builder.setCancelable(false)
+        val notice = ScannerNotice(this, Title, Message, scannerNoticeTone(Title, confirmation = Opt != 1))
+        val builder = notice.builder
         if (Opt == 1) {
             builder.setNegativeButton("OK") { dialog, which ->
                 dialog.cancel()
@@ -636,8 +627,7 @@ class PackingActivity : ScannerActivity() {
             }
         }
 
-        val alertDialog = builder.create()
-        alertDialog.show()
+        notice.show()
     }
 
 
@@ -776,6 +766,7 @@ class PackingActivity : ScannerActivity() {
 
             newArray.add(PickingList(SeqNo,LotNo,ReqQty,PickQty,Remainty))
         }
+        fitLotTable(newArray.size, R.id.packing_toolbar)
         recyclerView.adapter = PickingAdapter(newArray)
     }
 

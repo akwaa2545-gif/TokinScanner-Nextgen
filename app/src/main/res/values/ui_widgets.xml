@@ -1,0 +1,22 @@
+<resources>
+    <style name="Widget.Tokin.ActionIcon" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">48dp</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:tint">@color/ui_ink</item>
+    </style>
+
+    <style name="Widget.Tokin.ActionLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_vertical|start</item>
+        <item name="android:layout_marginStart">36dp</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

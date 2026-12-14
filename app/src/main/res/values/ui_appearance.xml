@@ -1,0 +1,14 @@
+<resources>
+    <color name="ui_primary">#2458C5</color>
+    <color name="ui_header">#16366F</color>
+    <color name="ui_paper">#FFFFFF</color>
+    <color name="ui_surface">#F3F8FE</color>
+    <color name="ui_ink">#1C2635</color>
+    <color name="ui_muted">#576478</color>
+    <color name="ui_line">#C8D3DF</color>
+    <color name="ui_ready">#128466</color>
+    <color name="ui_warning">#A16409</color>
+    <color name="ui_error">#B03B49</color>
+    <color name="ui_pending">#6E7C8D</color>
+    <color name="ui_disabled_surface">#EEF1F5</color>
+</resources>

@@ -1,21 +1,20 @@
 package com.sungsan.thaiscannerv1
 
 import android.content.Intent
-import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.View
 import android.widget.CheckBox
 import android.widget.ProgressBar
 import android.widget.RadioGroup
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 
 class MainActivity : ScannerActivity() {
-    private lateinit var mp: MediaPlayer
+    private var startupIntro: StartupIntro? = null
+
     var cardView_inventory: CardView? = null
     var cardView_Exit: CardView? = null
     var cardView_Picking: CardView? = null
@@ -75,7 +74,6 @@ class MainActivity : ScannerActivity() {
                     intent.putExtra("Title","Product Counting")
                     startActivity(intent)
                 } else {
-                    Sound("Error")
                     Dialog("Error","Please select using location")
                 }
             }
@@ -92,7 +90,6 @@ class MainActivity : ScannerActivity() {
                     intent.putExtra("same_PartNoFlg", same_PartNo_Only)
                     startActivity(intent)
                 } else {
-                    Sound("Error")
                     Dialog("Error","Please select using location")
                 }
             }
@@ -106,7 +103,6 @@ class MainActivity : ScannerActivity() {
                     intent.putExtra("same_PartNoFlg", same_PartNo_Only)
                     startActivity(intent)
                 } else {
-                    Sound("Error")
                     Dialog("Error","Please select using location")
                 }
             }
@@ -120,7 +116,6 @@ class MainActivity : ScannerActivity() {
                     intent.putExtra("Title","Anode Material")
                     startActivity(intent)
                 } else {
-                    Sound("Error")
                     Dialog("Error","Please select using location")
                 }
             }
@@ -133,34 +128,28 @@ class MainActivity : ScannerActivity() {
                     intent.putExtra("same_PartNoFlg", same_PartNo_Only)
                     startActivity(intent)
                 } else {
-                    Sound("Error")
                     Dialog("Error","Please select using location")
                 }
             }
             //=================================================================
+            WorkbenchUi.bind(this)
+            if (shouldShowStartupIntro(savedInstanceState != null, isTaskRoot, startupMotionEnabled(this))) {
+                startupIntro = StartupIntro(this).also { it.show() }
+            }
         }
         catch (ex:Exception){
-            Sound("Error")
             Dialog("Error","Error!! "+ex.message)
         }
 
 
     }
-    //=================================================================
-    private  fun Sound(SoundOpt:String)
-    {
-        if (SoundOpt == "Error") {
-            mp = MediaPlayer.create(this, R.raw.error)
-        }
-        if (SoundOpt == "Done") {
-            mp = MediaPlayer.create(this, R.raw.work_fine)
-        }
-        if (SoundOpt == "Beep") {
-            mp = MediaPlayer.create(this, R.raw.beeb)
-        }
-        mp.start()
+    override fun onPause() {
+        startupIntro?.dismiss()
+        startupIntro = null
+        super.onPause()
     }
 
+    //=================================================================
     private fun Check_Opt() {
         val cb_SamePartNo = findViewById<CheckBox>(R.id.cb_SamePartNo)
         if (cb_SamePartNo.isChecked()) {
@@ -172,15 +161,12 @@ class MainActivity : ScannerActivity() {
     //=================================================================
 
     private fun Dialog(Title:String, Message: String) {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage("$Message")
-        builder.setTitle("$Title")
-        builder.setCancelable(false)
+        val notice = ScannerNotice(this, Title, Message, scannerNoticeTone(Title))
+        val builder = notice.builder
         builder.setNegativeButton("OK") { dialog, which ->
             dialog.cancel()
         }
-        val alertDialog = builder.create()
-        alertDialog.show()
+        notice.show()
     }
 
 

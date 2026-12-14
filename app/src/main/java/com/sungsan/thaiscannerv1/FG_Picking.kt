@@ -21,11 +21,9 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import java.util.Locale
 import kotlin.properties.Delegates
@@ -119,7 +117,6 @@ class FG_Picking : ScannerActivity() {
             db.clearTable(1)
             rowCnt = 0
         } catch (ex: Exception) {
-            Sound("Error")
             Dialog("ERROR!", ("Error!: Delete table fail " + ex.message.toString()), 1)
         }
 
@@ -195,7 +192,7 @@ class FG_Picking : ScannerActivity() {
                         tv_carton_no?.text = cartonNo
                         tv_total_lot!!.text = if (LotCnt > 1) "($LotCnt Lots)" else "($LotCnt Lot)"
 
-                        recyclerView.layoutManager = LinearLayoutManager(this)
+                        recyclerView.layoutManager = LotTableLayoutManager(this)
                         recyclerView.setHasFixedSize(true)
                         displayPickingList()
                         EditTextBarcode.text.clear()
@@ -356,7 +353,8 @@ class FG_Picking : ScannerActivity() {
 
                         //====================================================================
                         tv_ttl_pickqty!!.text = "%,d".format(Locale.US, TotalPickQTy)
-                        if (TotalPickQTy == TotalQTy) {
+                        val completed = TotalPickQTy == TotalQTy
+                        if (completed) {
                             tv_ttl_pickqty!!.setTextColor(Color.parseColor(Teal800))
                             ScanCompleted()
                         } else {
@@ -364,13 +362,13 @@ class FG_Picking : ScannerActivity() {
                         }
 
                         //===== Recyclerview =====================================
-                        recyclerView.layoutManager = LinearLayoutManager(this)
+                        recyclerView.layoutManager = LotTableLayoutManager(this)
                         recyclerView.setHasFixedSize(true)
                         displayPickingList()
                         EditTextBarcode.text.clear()
                         EditTextBarcode.requestFocus()
                         buttonAllow()
-                        playScanAccepted()
+                        playScanAccepted(completed)
                     }
 
                 } catch (ex: Exception) {
@@ -416,9 +414,6 @@ class FG_Picking : ScannerActivity() {
     }
 
     private fun Sound(SoundOpt: String) {
-        if (SoundOpt == "Error") {
-            mp = MediaPlayer.create(this, R.raw.error)
-        }
         if (SoundOpt == "Done") {
             mp = MediaPlayer.create(this, R.raw.work_fine)
         }
@@ -429,10 +424,8 @@ class FG_Picking : ScannerActivity() {
     }
 
     private fun Dialog(Title: String, Message: String, Opt: Int) {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage(Message)
-        builder.setTitle(Title)
-        builder.setCancelable(false)
+        val notice = ScannerNotice(this, Title, Message, scannerNoticeTone(Title, confirmation = Opt != 1))
+        val builder = notice.builder
 
         if (Opt == 1) {
             builder.setNegativeButton("OK") { dialog, which ->
@@ -463,8 +456,7 @@ class FG_Picking : ScannerActivity() {
             }
         }
 
-        val alertDialog = builder.create()
-        alertDialog.show()
+        notice.show()
     }
 
     private fun buttonAllow() {
@@ -563,6 +555,7 @@ class FG_Picking : ScannerActivity() {
 
             newArray.add(PickingList(seqNo, lotNo, reqQty, pickQty, remainty))
         }
+        fitLotTable(newArray.size, R.id.packing_toolbar)
         recyclerView.adapter = PickingAdapter(newArray)
     }
 

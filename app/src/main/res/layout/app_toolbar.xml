@@ -1,127 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.sungsan.thaiscannerv1.ScannerActionBar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/my_toolbar"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_height="wrap_content"
+    android:background="@color/ui_paper"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="7dp">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/my_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:background="@color/Teal800"
-        android:layout_marginLeft="0dp"
-        >
+    <FrameLayout
+        android:layout_width="82dp"
+        android:layout_height="48dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/Teal800"
-            android:orientation="horizontal"
-            android:gravity="center_horizontal"
-            >
+        <ImageView
+            android:id="@+id/btn_home"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:background="@drawable/ui_action_button"
+            android:contentDescription="Home"
+            android:src="@drawable/ic_home" />
 
-            <TextView
-                android:id="@+id/tb_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="Tokin Scanner V1.3"
-                android:textColor="@color/white"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+        <TextView
+            android:id="@+id/txt_Home"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:text="Home" />
 
-                />
+    </FrameLayout>
 
-            <ImageView
-                android:id="@+id/btn_home"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:tooltipText="Back to Home"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/btn_cLear"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.078"
-                android:layout_marginBottom="11sp"
-                android:src="@drawable/ic_home"
-                app:tint="@color/white"
-                android:layout_marginRight="12dp"
-                />
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
 
-            <TextView
-                android:id="@+id/txt_Home"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="16sp"
-                android:layout_marginBottom="0sp"
-                android:text="Home"
-                android:textColor="@color/white"
-                android:textSize="8sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/txt_Clear"
-                app:layout_constraintStart_toStartOf="@+id/btn_home"
-                app:layout_constraintTop_toBottomOf="@+id/btn_home" />
+    <FrameLayout
+        android:layout_width="82dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="6dp">
 
-            <ImageView
-                android:id="@+id/btn_cLear"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:tooltipText="Clear Data"
-                app:layout_constraintEnd_toStartOf="@+id/btn_save"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.078"
-                android:layout_marginBottom="11sp"
-                android:src="@drawable/ic_delete_forever"
-                app:tint="@color/white"
-                android:layout_marginRight="20dp"
-                />
+        <ImageView
+            android:id="@+id/btn_cLear"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:background="@drawable/ui_action_button"
+            android:contentDescription="Clear"
+            android:src="@drawable/ui_broom" />
 
-            <TextView
-                android:id="@+id/txt_Clear"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="24sp"
-                android:layout_marginBottom="0sp"
-                android:text="Clear"
-                android:textColor="@color/white"
-                android:textSize="8sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/txt_save"
-                app:layout_constraintTop_toBottomOf="@+id/btn_cLear" />
+        <TextView
+            android:id="@+id/txt_Clear"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:text="Clear" />
 
-            <ImageView
-                android:id="@+id/btn_save"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:tooltipText="Save to Server"
-                android:layout_marginBottom="11sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.050"
-                android:src="@drawable/ic_save"
-                app:tint="@color/white"
-                android:layout_marginRight="10dp"
-                />
-            <TextView
-                android:id="@+id/txt_save"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Save"
-                android:textSize="8sp"
-                android:textColor="@color/white"
-                android:layout_marginBottom="0sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginRight="15sp"
-                />
+    </FrameLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.appcompat.widget.Toolbar>
+    <FrameLayout
+        android:layout_width="82dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="6dp">
 
-</LinearLayout>
+        <ImageView
+            android:id="@+id/btn_save"
+            style="@style/Widget.Tokin.ActionIcon"
+            android:background="@drawable/ui_save_button"
+            android:contentDescription="Save"
+            android:src="@drawable/ic_save" />
+
+        <TextView
+            android:id="@+id/txt_save"
+            style="@style/Widget.Tokin.ActionLabel"
+            android:text="Save"
+            android:textColor="@color/ui_paper" />
+
+    </FrameLayout>
+
+</com.sungsan.thaiscannerv1.ScannerActionBar>

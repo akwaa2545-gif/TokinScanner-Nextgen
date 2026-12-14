@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/ui_line"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:padding="1dp">
+
+        <LinearLayout
+            style="@style/PickPackDetailCard"
+            android:layout_marginEnd="1dp">
+
+            <TextView
+                android:id="@+id/tv_pkno_title"
+                style="@style/PickPackDetailLabel"
+                android:text="Doc No :" />
+
+            <TextView
+                android:id="@+id/tv_pk_no"
+                style="@style/PickPackDetailValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/PickPackDetailCard"
+            android:layout_marginEnd="1dp">
+
+            <TextView
+                android:id="@+id/tv_qty_title"
+                style="@style/PickPackDetailLabel"
+                android:text="Req Qty :" />
+
+            <TextView
+                android:id="@+id/tv_total_qty"
+                style="@style/PickPackDetailValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/PickPackDetailCard"
+            android:layout_marginEnd="0dp">
+
+            <TextView
+                android:id="@+id/tv_ttl_pkqty_title"
+                style="@style/PickPackDetailLabel"
+                android:text="Pick Qty :" />
+
+            <TextView
+                android:id="@+id/tv_ttl_pickqty"
+                style="@style/PickPackDetailValue" />
+        </LinearLayout>
+</LinearLayout>

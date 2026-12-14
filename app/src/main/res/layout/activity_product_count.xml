@@ -1,173 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ui_surface"
+    android:orientation="vertical"
     tools:context=".ProductCountActivity">
 
+    <include
+        android:id="@+id/workflow_header"
+        layout="@layout/workflow_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
-    <include layout="@layout/app_toolbar" android:id="@+id/my_toolbar1"
+    <include
+        android:id="@+id/editText_layout"
+        layout="@layout/scan_barcode_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        />
-
-    <include layout="@layout/scan_barcode_layout" android:id="@+id/editText_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/my_toolbar1"
-        />
-
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp" />
 
     <LinearLayout
         android:id="@+id/progress_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/editText_layout"
-        >
+        android:gravity="center">
+
         <ProgressBar
             android:id="@+id/save_progressBar"
             style="?android:attr/progressBarStyle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/totalQty_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/progress_layout"
-        android:background="@color/Gray300"
-        android:layout_marginTop="3dp">
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/ui_panel"
+        android:baselineAligned="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="6dp">
 
         <TextView
             android:id="@+id/label1"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:gravity="left"
+            android:layout_weight="1"
+            android:fontFamily="@font/lato_regular"
             android:text="Total Qty :"
-            android:textSize="10dp"
-            android:textStyle="bold"
-            />
+            android:textColor="@color/ui_ink"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/Total_Scan_Qty"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_gravity="left"
-            android:layout_weight="1"
-            android:textSize="10dp"
-            android:textColor="@color/black"
-
-            />
-
+            android:fontFamily="@font/lato_regular"
+            android:gravity="end"
+            android:textColor="@color/ui_ink"
+            android:textSize="24sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/header_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/Teal800"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/count_plp_header"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:textColor="@color/white"
-        android:layout_below="@id/totalQty_layout"
-        android:layout_marginTop="10dp"
-        android:layout_margin="5dp"
-        android:layout_marginEnd="5dp"
-        android:weightSum="100">
+        android:orientation="horizontal">
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:layout_weight="1"    />
+        <View style="@style/TokinCountPlpColumnDivider" />
+
         <TextView
             android:id="@+id/header_prod_partno"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Part No"
-            android:gravity="center"
-            android:lines="1"
-            android:padding="1dp"
-            android:textColor="@color/white"
-            android:textSize="10dp"
-            android:layout_weight="50" />
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="37"
+            android:gravity="start|center_vertical"
+            android:text="Part No" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:layout_weight="1"    />
+        <View style="@style/TokinCountPlpColumnDivider" />
 
         <TextView
             android:id="@+id/header_prod_lotno"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Lot No"
-            android:gravity="center"
-            android:lines="1"
-            android:padding="1dp"
-            android:textColor="@color/white"
-            android:textSize="10dp"
-            android:layout_weight="22" />
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="28"
+            android:gravity="start|center_vertical"
+            android:text="Lot No" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:layout_weight="1"    />
+        <View style="@style/TokinCountPlpColumnDivider" />
 
         <TextView
             android:id="@+id/header_prod_qty"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Qty"
-            android:lines="1"
-            android:padding="1dp"
-            android:gravity="right"
-            android:textColor="@color/white"
-            android:textSize="10dp"
-            android:layout_weight="15" />
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="21"
+            android:gravity="end|center_vertical"
+            android:text="Qty" />
 
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:layout_weight="1"    />
+        <View style="@style/TokinCountPlpColumnDivider" />
 
         <TextView
             android:id="@+id/header_prod_boxid"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="Box#"
-            android:lines="1"
-            android:padding="1dp"
-            android:gravity="left"
-            android:textColor="@color/white"
-            android:textSize="10dp"
-            android:layout_weight="12" />
-        <View
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:layout_weight="1"    />
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="14"
+            android:gravity="center"
+            android:text="Box#" />
+
+        <View style="@style/TokinCountPlpColumnDivider" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/header_layout"
-        android:layout_marginTop="0sp"
-        android:layout_margin="5dp"
-        android:layout_marginEnd="5dp" />
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1" />
 
-</RelativeLayout>
+    <include
+        android:id="@+id/my_toolbar1"
+        layout="@layout/app_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

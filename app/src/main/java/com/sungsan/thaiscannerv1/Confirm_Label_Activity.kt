@@ -13,7 +13,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -106,7 +105,6 @@ class Confirm_Label_Activity : ScannerActivity() {
             db.clearTable(1)
             rowCnt = 0;
         } catch (ex: Exception) {
-            Sound("Error")
             Dialog("ERROR!", ("Error!: Delete table fail " + ex.message.toString()), 1)
         }
         //=========================================================
@@ -329,7 +327,6 @@ class Confirm_Label_Activity : ScannerActivity() {
         //=========================================================
         btn_clearData.setOnClickListener() {
             if (LotCnt > 0 ) {
-                Sound("Error")
                 Dialog("Confirmation!", "Are you sure you want to clear the data?", 3)
             } else {
                 ClearAllData()
@@ -388,12 +385,10 @@ class Confirm_Label_Activity : ScannerActivity() {
                     }
                     //=================================================
                 } else {
-                    Sound("Error")
                     MyStr = "Failed to connect to SQL Server"
                     Dialog("Error!", MyStr, 1)
                 }
             } catch (ex: Exception) {
-                Sound("Error")
                 Dialog("ERROR!", "Error!! " + ex.message.toString(), 1)
             } finally {
                 conn!!.close()
@@ -414,9 +409,6 @@ class Confirm_Label_Activity : ScannerActivity() {
 
     private  fun Sound(SoundOpt:String)
     {
-        if (SoundOpt == "Error") {
-            mp = MediaPlayer.create(this, R.raw.error)
-        }
         if (SoundOpt == "Done") {
             mp = MediaPlayer.create(this, R.raw.work_fine)
         }
@@ -427,10 +419,8 @@ class Confirm_Label_Activity : ScannerActivity() {
     }
 
     private fun Dialog(Title: String, Message: String, Opt: Int) {
-        val builder = AlertDialog.Builder(this)
-        builder.setMessage("$Message")
-        builder.setTitle("$Title")
-        builder.setCancelable(false)
+        val notice = ScannerNotice(this, Title, Message, scannerNoticeTone(Title, confirmation = Opt != 1))
+        val builder = notice.builder
         if (Opt == 1) {
             builder.setNegativeButton("OK") { dialog, which ->
                 dialog.cancel()
@@ -461,8 +451,7 @@ class Confirm_Label_Activity : ScannerActivity() {
             }
         }
 
-        val alertDialog = builder.create()
-        alertDialog.show()
+        notice.show()
 
     }
 

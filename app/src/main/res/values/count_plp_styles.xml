@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TokinCountPlpCell">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/lato_regular</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingStart">5dp</item>
+        <item name="android:paddingEnd">5dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/ui_ink</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="TokinCountPlpHead" parent="TokinCountPlpCell">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:minHeight">32dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TokinCountPlpGroupCell" parent="TokinCountPlpCell">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="TokinCountPlpGroupHead" parent="TokinCountPlpGroupCell">
+        <item name="android:accessibilityHeading">true</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TokinCountPlpColumnDivider">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/ui_line</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="TokinCountPlpHorizontalDivider" parent="TokinCountPlpColumnDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+    </style>
+
+    <string name="count_plp_waiting_label">Waiting for KEMET label</string>
+</resources>

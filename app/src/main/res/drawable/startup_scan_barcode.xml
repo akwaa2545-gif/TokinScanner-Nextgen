@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original illustration based on the KEYENCE BT-A500 handheld. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="176dp"
+    android:viewportWidth="76"
+    android:viewportHeight="176">
+
+    <!-- Side trigger and protective shell -->
+    <path
+        android:fillColor="#4B8BD1"
+        android:pathData="M2,58H7V73H2Z M69,58H74V73H69Z" />
+    <path
+        android:fillColor="#204876"
+        android:pathData="M15,2H61Q72,2 72,14V91Q72,102 64,113L59,123V161Q59,174 47,174H29Q17,174 17,161V123L12,113Q4,102 4,91V14Q4,2 15,2Z"
+        android:strokeColor="#102D50"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#386596"
+        android:pathData="M15,5H61Q68,5 68,14V91Q68,101 61,111L57,122V130L54,120L58,109Q63,101 63,91V14Q63,9 58,9H15Q11,9 8,13Q10,5 15,5Z" />
+    <path
+        android:fillColor="#15395F"
+        android:pathData="M18,112H58L55,124V158Q55,168 46,168H30Q21,168 21,158V124Z" />
+
+    <!-- Screen and scanner reticle -->
+    <path
+        android:fillColor="#142F51"
+        android:pathData="M16,11H60Q65,11 65,16V87Q65,93 60,93H16Q11,93 11,87V16Q11,11 16,11Z" />
+    <path
+        android:fillColor="#F2F8FF"
+        android:pathData="M17,16H59Q61,16 61,18V84Q61,87 58,87H18Q15,87 15,84V18Q15,16 17,16Z" />
+    <path
+        android:fillColor="#D8E9FC"
+        android:pathData="M16,18H60V24H16Z M16,79H60V85H16Z" />
+    <path
+        android:fillColor="#6998CA"
+        android:pathData="M28,18H35V20H28Z M53,19H57V21H53Z M32,82H44V84H32Z" />
+    <path
+        android:pathData="M22,39V32H28 M48,32H54V39 M54,66V73H48 M28,73H22V66"
+        android:strokeColor="#4B87C6"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.7" />
+
+    <!-- Center scan button and keypad -->
+    <path
+        android:fillColor="#143658"
+        android:pathData="M22,98H54L51,108Q50,110 47,110H29Q26,110 25,108Z" />
+    <path
+        android:fillColor="#51A6F0"
+        android:pathData="M29,100H47L45,106H31Z" />
+    <path
+        android:fillColor="#7FA4CC"
+        android:pathData="M25,114H31V120H25Z M45,114H51V120H45Z M34,112H42V120H34Z" />
+    <path
+        android:fillColor="#F2F8FF"
+        android:pathData="M25,124H31V129H25Z M35,124H41V129H35Z M45,124H51V129H45Z M25,133H31V138H25Z M35,133H41V138H35Z M45,133H51V138H45Z M25,142H31V147H25Z M35,142H41V147H35Z M45,142H51V147H45Z M35,151H41V156H35Z" />
+    <path
+        android:fillColor="#71B7F3"
+        android:pathData="M25,151H31V156H25Z M45,151H51V156H45Z M33,164H43V166H33Z" />
+</vector>

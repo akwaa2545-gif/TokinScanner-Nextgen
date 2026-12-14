@@ -1,293 +1,213 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@color/white"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ui_surface"
+    android:orientation="vertical"
     tools:context=".Confirm_Label_Activity">
 
-    <include layout="@layout/app_toolbar" android:id="@+id/my_toolbar"
+    <include
+        android:id="@+id/workflow_header"
+        layout="@layout/workflow_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        />
+        android:layout_height="wrap_content" />
 
     <LinearLayout
         android:id="@+id/CartonNo_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/my_toolbar"
-        android:background="@color/white"
-        android:layout_marginTop="3dp">
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/ui_panel"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
 
         <TextView
             android:id="@+id/lbl_Boxtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:gravity="left"
+            android:fontFamily="@font/lato_regular"
+            android:labelFor="@id/EditTextCartonNo"
             android:text="Carton No :"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            />
+            android:textColor="@color/ui_ink"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/EditTextCartonNo"
-            android:layout_width="100dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_gravity="left"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:textSize="10sp"
-            android:background="@color/white"
+            android:background="@drawable/ui_scan_field"
+            android:fontFamily="@font/lato_regular"
             android:hint="Scan barcode here"
-            />
+            android:minHeight="44dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/ui_ink"
+            android:textColorHint="@color/ui_muted"
+            android:textSize="15sp" />
+
         <TextView
             android:id="@+id/tv_CartonNo"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:gravity="left"
-            android:text=""
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:layout_marginTop="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/EditTextCartonNo"
-            android:layout_marginRight="5dp"
-            />
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/lato_regular"
+            android:textColor="@color/ui_ink"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/lbl_ReqNo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:gravity="left"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/lato_regular"
             android:text="Req.No :"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            />
+            android:textColor="@color/ui_ink"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tv_ReqNo"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="5dp"
-            android:gravity="left"
-            android:text=""
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:textColor="@color/black"
-            android:layout_marginTop="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/lbl_ReqNo"
-            android:layout_marginRight="5dp"
-            />
-
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/lato_regular"
+            android:textColor="@color/ui_ink"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
-    <include layout="@layout/scan_barcode_layout" android:id="@+id/editText_layout"
+    <include
+        android:id="@+id/editText_layout"
+        layout="@layout/scan_barcode_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/CartonNo_layout"
-        />
-
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp" />
 
     <LinearLayout
         android:id="@+id/progress_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/editText_layout"
-        >
+        android:gravity="center">
+
         <ProgressBar
             android:id="@+id/save_progressBar"
             style="?android:attr/progressBarStyle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
     <LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/label_header_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:background="@color/transparent"
-        android:textColor="@color/black"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/count_plp_header"
         android:gravity="center_vertical"
-        android:layout_below="@+id/progress_layout"
-        android:layout_margin="5dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="5dp"
-        android:layout_marginBottom="5dp" >
+        android:orientation="horizontal">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="29dp"
-            android:background="@color/Teal800"
-            android:orientation="horizontal"
-            android:layout_marginStart="0dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="5dp"
-            android:layout_marginBottom="1dp">
+        <View
+            android:id="@+id/hd_v1"
+            style="@style/TokinCountPlpColumnDivider" />
 
-            <View
-                android:id="@+id/hd_v1"
-                android:layout_width="1dp"
-                android:layout_height="wrap_content"
-                android:background="@color/white"
-                android:layout_weight="1"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="33"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/hd_partno1"
-                android:layout_width="150dp"
-                android:layout_height="14dp"
-                app:layout_constraintStart_toEndOf="@+id/hd_v1"
-                android:text="TOKIN Part No"
-                android:lines="1"
-                android:gravity="center"
-                android:textSize="10sp"
-                android:textColor="@color/white"
-                android:layout_marginTop="0dp"
-                app:layout_constraintTop_toTopOf="parent"
-                />
+                style="@style/TokinCountPlpGroupHead"
+                android:text="TOKIN Part No" />
 
             <View
                 android:id="@+id/hd_h1"
-                android:layout_width="150dp"
-                android:layout_height="1dp"
-                app:layout_constraintStart_toEndOf="@+id/hd_v1"
-                app:layout_constraintTop_toBottomOf="@+id/hd_partno1"
-                android:background="@color/white"
-                android:layout_weight="1"    />
-
-            <TextView
-                android:id="@+id/tv_partno2"
-                app:layout_constraintStart_toEndOf="@+id/hd_v1"
-                app:layout_constraintTop_toBottomOf="@+id/hd_h1"
-                android:layout_width="150dp"
-                android:layout_height="12dp"
-                android:gravity="center"
-                android:lines="1"
-                android:text="KEMET Part No"
-                android:textColor="@color/white"
-                android:textSize="10sp" />
-
-            <View
-                android:id="@+id/hd_v2"
-                android:layout_width="1dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toEndOf="@+id/hd_partno1"
-                app:layout_constraintTop_toTopOf="parent"
-                android:background="@color/white"
-                android:layout_weight="1"    />
-
+                style="@style/TokinCountPlpHorizontalDivider" />
 
             <TextView
                 android:id="@+id/hd_lotno1"
-                android:layout_width="70dp"
-                android:layout_height="14dp"
-                android:text="TOKIN Lot No"
-                android:lines="1"
-                android:gravity="center"
-                android:textSize="10sp"
-                android:textColor="@color/white"
-                android:layout_marginTop="0dp"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/hd_v2"
-                />
+                style="@style/TokinCountPlpGroupHead"
+                android:text="TOKIN Lot No" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/hd_v2"
+            style="@style/TokinCountPlpColumnDivider" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="33"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_partno2"
+                style="@style/TokinCountPlpGroupHead"
+                android:text="KEMET Part No" />
 
             <View
                 android:id="@+id/hd_h2"
-                android:layout_width="70dp"
-                android:layout_height="1dp"
-                app:layout_constraintStart_toEndOf="@+id/hd_v2"
-                app:layout_constraintTop_toBottomOf="@+id/hd_lotno1"
-                android:background="@color/white"
-                android:layout_weight="1"    />
+                style="@style/TokinCountPlpHorizontalDivider" />
 
             <TextView
                 android:id="@+id/hd_lotno2"
-                android:layout_width="70dp"
-                android:layout_height="14dp"
-                android:text="TOKIN Lot No"
-                android:lines="1"
-                android:gravity="center"
-                android:textSize="10sp"
-                android:textColor="@color/white"
-                android:layout_marginTop="0dp"
-                app:layout_constraintStart_toEndOf="@+id/hd_v2"
-                app:layout_constraintTop_toBottomOf="@+id/hd_h2"
-                />
-            <View
-                android:id="@+id/hd_v3"
-                android:layout_width="1dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toEndOf="@+id/hd_lotno1"
-                app:layout_constraintTop_toTopOf="parent"
-                android:background="@color/white"
-                android:layout_weight="1"    />
-            <TextView
-                android:id="@+id/hd_label_qty"
-                android:layout_width="40dp"
-                android:layout_height="match_parent"
-                app:layout_constraintStart_toEndOf="@+id/hd_v3"
-                android:text="Qty"
-                android:lines="1"
-                android:gravity="center"
-                android:textColor="@color/white"
-                android:textSize="10sp"
-                />
-            <View
-                android:id="@+id/hd_v4"
-                android:layout_width="1dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toEndOf="@+id/hd_label_qty"
-                app:layout_constraintTop_toTopOf="parent"
-                android:background="@color/white"
-                android:layout_weight="1"    />
-            <TextView
-                android:id="@+id/hd_confirm_result"
-                android:layout_width="40dp"
-                android:layout_height="match_parent"
-                app:layout_constraintStart_toEndOf="@+id/hd_v4"
-                android:text="Result"
-                android:lines="1"
-                android:gravity="center"
-                android:textColor="@color/white"
-                android:textSize="10sp"/>
+                style="@style/TokinCountPlpGroupHead"
+                android:text="KEMET Lot No" />
+        </LinearLayout>
 
-            <View
-                android:layout_width="1dp"
-                android:layout_height="wrap_content"
-                app:layout_constraintStart_toEndOf="@+id/hd_confirm_result"
-                app:layout_constraintTop_toTopOf="parent"
-                android:background="@color/white"
-                android:layout_weight="1"    />
+        <View
+            android:id="@+id/hd_v3"
+            style="@style/TokinCountPlpColumnDivider" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/hd_label_qty"
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="15"
+            android:gravity="end|center_vertical"
+            android:text="Qty" />
 
+        <View
+            android:id="@+id/hd_v4"
+            style="@style/TokinCountPlpColumnDivider" />
+
+        <TextView
+            android:id="@+id/hd_confirm_result"
+            style="@style/TokinCountPlpHead"
+            android:layout_weight="19"
+            android:gravity="center"
+            android:text="Result" />
+
+        <View style="@style/TokinCountPlpColumnDivider" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rcv_label"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/label_header_layout"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="0dp"
-        android:layout_marginEnd="5dp"
-        android:layout_marginBottom="0dp" />
+        android:layout_height="0dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1" />
 
-</RelativeLayout>
+    <include
+        android:id="@+id/my_toolbar"
+        layout="@layout/app_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

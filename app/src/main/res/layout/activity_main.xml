@@ -1,358 +1,235 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/ui_surface"
+    android:orientation="vertical">
 
-    <com.google.android.material.appbar.AppBarLayout
+    <LinearLayout
         android:id="@+id/appbar_layout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_centerHorizontal="true">
-        <com.google.android.material.appbar.MaterialToolbar
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            app:title="Tokin Scanner V1.3"
-            android:background="@color/Teal800"
-            app:titleTextColor="@color/white"
-            app:navigationIcon="@drawable/ic_qr_code_2"
-            app:navigationIconTint="@color/white"
-            />
+        android:layout_height="@dimen/workbench_header_height"
+        android:background="@color/ui_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp">
 
-    </com.google.android.material.appbar.AppBarLayout>
-
-
-    <GridLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/grid_layout"
-        android:layout_below="@+id/appbar_layout"
-        android:columnCount="3"
-        android:rowCount="2"
-        android:layout_centerInParent="true"
-        android:layout_centerHorizontal="true"
-        android:alignmentMode="alignMargins"
-        android:padding="5dp"
-        >
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_inventory"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_barcode_reader"
-                    app:tint="@color/DeepOrange500" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="FG Product"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_Picking"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_shopping_cart"
-                    app:tint="@color/Blue800" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Picking"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_Packing"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_archive_24"
-                    app:tint="@color/Blue800" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Packing"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_Mat"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_list_alt_check"
-                    app:tint="@color/Teal900" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Anode Mat"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_Label"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_qr_code_2"
-                    app:tint="@color/Teal900" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="PLP Check"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cardView_Exit"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_columnWeight="1"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="8dp"
-            app:cardBackgroundColor="@color/Gray300"
-            app:cardCornerRadius="20dp"
-            android:clickable="true"
-            >
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="5dp"
-                    android:src="@drawable/ic_exit_from_app"
-                    app:tint="@color/DeepOrange500" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Exit"
-                    android:textStyle="bold"
-                    android:textSize="14sp"
-                    android:textColor="@color/black"
-                    android:layout_marginBottom="10dp"/>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
-
-
-    </GridLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:id="@+id/radio_option"
-        android:layout_below="@+id/grid_layout"
-        android:background="@color/Gray300"
-        >
-
-        <TextView
-            android:layout_width="wrap_content"
+        <ImageView
+            android:layout_width="116dp"
             android:layout_height="match_parent"
-            android:id="@+id/using_at"
-            android:text="Use at :"
-            android:textColor="@color/black"
-            android:textStyle="bold"
-            android:textSize="14sp"
-            android:layout_marginStart="10sp"
-            android:gravity="center"
-            />
-        <RadioGroup
-            android:id="@+id/radioGrp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10sp"
-            android:orientation="horizontal"
-            >
-            <RadioButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/rdo_prod"
-                android:text="Production"
-                android:textSize="14sp"
-                android:textColor="@color/radio_text_color"
-                android:theme="@style/radioButton"
-                app:useMaterialThemeColors="false" />
-                />
-            <RadioButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/rdo_qa"
-                android:text="QA"
-                android:textSize="14sp"
-                android:textColor="@color/radio_text_color"
-                android:layout_marginStart="10dp"
-                android:theme="@style/radioButton"
-                app:useMaterialThemeColors="false" />
-                />
-
-            <RadioButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/rdo_warehouse"
-                android:text="W/H"
-                android:textSize="14sp"
-                android:textColor="@color/radio_text_color"
-                android:layout_marginStart="10sp"
-                android:theme="@style/radioButton"
-                app:useMaterialThemeColors="false" />
-                />
-        </RadioGroup>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/radio_option"
-        android:background="@color/Gray300"
-        android:layout_marginTop="10dp"
-
-        >
+            android:contentDescription="TOKIN"
+            android:scaleType="fitCenter"
+            android:src="@drawable/tokin_logo"
+            android:tint="@color/ui_paper" />
 
         <TextView
-            android:id="@+id/lbl_Option"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:gravity="center"
-            android:text="Option :"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            />
-
-        <CheckBox
-            android:id="@+id/cb_SamePartNo"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Same Part No Only "
+            android:fontFamily="@font/lato_regular"
+            android:gravity="end"
+            android:text="V1.3"
+            android:textColor="@color/ui_paper"
             android:textSize="14sp"
-            android:textColor="@color/checkbox_text_color"
-            android:layout_marginStart="10dp"
-            android:checked="true"
-
-            />
-
+            android:textStyle="bold" />
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/workbench_options_title"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:accessibilityHeading="true"
+        android:background="@color/ui_header"
+        android:fontFamily="@font/lato_regular"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="14dp"
+        android:text="Options"
+        android:textColor="@color/ui_paper"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
-</RelativeLayout>
+    <ScrollView
+        android:id="@+id/workbench_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/workbench_pane"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/workbench_section_gap"
+                    android:background="@color/ui_line"
+                    android:orientation="vertical"
+                    android:paddingVertical="1dp">
+
+                    <LinearLayout
+                        android:id="@+id/workbench_area"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/ui_paper"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ImageView
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_info_outline"
+                            app:tint="@color/ui_primary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/lato_regular"
+                            android:importantForAccessibility="no"
+                            android:text="Work area"
+                            android:textColor="@color/ui_ink"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/workbench_location"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/lato_regular"
+                            android:importantForAccessibility="no"
+                            android:text="Select"
+                            android:textColor="@color/ui_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="6dp"
+                            android:importantForAccessibility="no"
+                            android:rotation="180"
+                            android:src="@drawable/ic_arrow_back"
+                            app:tint="@color/ui_muted" />
+                    </LinearLayout>
+
+                    <android.widget.CheckBox
+                        android:id="@+id/cb_SamePartNo"
+                    android:saveEnabled="false"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:background="@color/ui_paper"
+                        android:button="@drawable/ui_workbench_check"
+            android:buttonTint="@null"
+                        android:checked="true"
+                        android:fontFamily="@font/lato_regular"
+                        android:minHeight="48dp"
+                        android:paddingStart="10dp"
+                        android:text="Same Part No Only"
+                        android:textColor="@color/ui_ink"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/workbench_section_gap"
+                    android:background="@color/ui_line"
+                    android:orientation="vertical"
+                    android:paddingVertical="1dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:accessibilityHeading="true"
+                        android:background="@color/ui_paper"
+                        android:drawableStart="@drawable/ic_shelves"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/ui_ready"
+                        android:fontFamily="@font/lato_regular"
+                        android:gravity="center_vertical"
+                        android:minHeight="@dimen/workbench_section_heading_height"
+                        android:paddingHorizontal="14dp"
+                        android:text="Workflows"
+                        android:textColor="@color/ui_ink"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <include layout="@layout/workbench_grid" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include layout="@layout/workbench_options" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ui_line"
+        android:orientation="horizontal"
+        android:paddingTop="1dp">
+
+        <android.widget.Button style="@android:style/Widget.Material.Button.Borderless"
+            android:id="@+id/workbench_tab"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/ui_workbench_tab"
+            android:backgroundTint="@null"
+            android:drawablePadding="2dp"
+            android:includeFontPadding="false"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="@color/ui_primary"
+            android:fontFamily="@font/lato_regular"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/workbench_tab_height"
+            android:paddingTop="6dp"
+            android:paddingBottom="4dp"
+            android:text="Workbench"
+            android:textAllCaps="false"
+            android:textColor="@color/ui_primary"
+            android:textSize="14sp" />
+
+        <android.widget.Button style="@android:style/Widget.Material.Button.Borderless"
+            android:id="@+id/workbench_options_tab"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/ui_workbench_tab"
+            android:backgroundTint="@null"
+            android:drawablePadding="2dp"
+            android:includeFontPadding="false"
+            android:drawableTop="@drawable/ic_info_outline"
+            android:drawableTint="@color/ui_muted"
+            android:fontFamily="@font/lato_regular"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="@dimen/workbench_tab_height"
+            android:paddingTop="6dp"
+            android:paddingBottom="4dp"
+            android:text="Options"
+            android:textAllCaps="false"
+            android:textColor="@color/ui_muted"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

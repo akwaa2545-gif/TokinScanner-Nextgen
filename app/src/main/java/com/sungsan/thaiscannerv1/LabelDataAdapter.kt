@@ -1,12 +1,13 @@
 package com.sungsan.thaiscannerv1
 
-import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.sungsan.thaiscannerv1.PickingAdapter.PickViewHolder
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import java.util.Locale
 
 class LabelDataAdapter(var confirmData:ArrayList<LabelData>):RecyclerView.Adapter<LabelDataAdapter.DataViewHolder>() {
@@ -17,6 +18,7 @@ class LabelDataAdapter(var confirmData:ArrayList<LabelData>):RecyclerView.Adapte
         val tv_endusr_lotno: TextView = itemView.findViewById(R.id.tv_endusr_lotno)
         val tv_label_qty: TextView = itemView.findViewById(R.id.tv_label_qty)
         val tv_confirm_result: TextView = itemView.findViewById(R.id.tv_confirm_result)
+        val resultDot: View = itemView.findViewById(R.id.count_plp_result_dot)
 
     }
 
@@ -32,8 +34,6 @@ class LabelDataAdapter(var confirmData:ArrayList<LabelData>):RecyclerView.Adapte
 
     override fun onBindViewHolder(holder: DataViewHolder, position: Int) {
         val currentItem = confirmData[position]
-        val Red =  "#FF1744"
-        val Teal800 = "#00695C"
         holder.tv_mfg_partno.text = currentItem.MfgPartNo
         holder.tv_mfg_lotno.text = currentItem.MfgLotNo
         holder.tv_endusr_partno.text = currentItem.CustPartNo
@@ -41,21 +41,26 @@ class LabelDataAdapter(var confirmData:ArrayList<LabelData>):RecyclerView.Adapte
         holder.tv_label_qty.text = "%,d".format(Locale.US,currentItem.Qty)
         holder.tv_confirm_result.text = currentItem.Result
 
-        if (currentItem.Result == "OK") {
-            holder.tv_mfg_partno.setTextColor(Color.parseColor(Teal800))
-            holder.tv_mfg_lotno.setTextColor(Color.parseColor(Teal800))
-            holder.tv_endusr_partno.setTextColor(Color.parseColor(Teal800))
-            holder.tv_endusr_lotno.setTextColor(Color.parseColor(Teal800))
-            holder.tv_label_qty.setTextColor(Color.parseColor(Teal800))
-            holder.tv_confirm_result.setTextColor(Color.parseColor(Teal800))
+        val pending = currentItem.Result.isBlank()
+        val color = when {
+            currentItem.Result == "OK" -> R.color.ui_ready
+            pending -> R.color.ui_warning
+            else -> R.color.ui_error
         }
-        else {
-            holder.tv_mfg_partno.setTextColor(Color.parseColor(Red))
-            holder.tv_mfg_lotno.setTextColor(Color.parseColor(Red))
-            holder.tv_endusr_partno.setTextColor(Color.parseColor(Red))
-            holder.tv_endusr_lotno.setTextColor(Color.parseColor(Red))
-            holder.tv_label_qty.setTextColor(Color.parseColor(Red))
-            holder.tv_confirm_result.setTextColor(Color.parseColor(Red))
+        val context = holder.itemView.context
+        val resultColor = ContextCompat.getColor(context, color)
+        holder.tv_confirm_result.isVisible = !pending
+        holder.tv_confirm_result.setTextColor(resultColor)
+        (holder.resultDot.background.mutate() as GradientDrawable).setColor(resultColor)
+        holder.resultDot.importantForAccessibility = if (pending) {
+            View.IMPORTANT_FOR_ACCESSIBILITY_YES
+        } else {
+            View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        holder.resultDot.contentDescription = if (pending) {
+            context.getString(R.string.count_plp_waiting_label)
+        } else {
+            null
         }
     }
 

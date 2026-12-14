@@ -4,17 +4,47 @@ import android.media.AudioManager
 import android.media.ToneGenerator
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
 import android.view.ViewTreeObserver
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import kotlin.math.roundToInt
 
 abstract class ScannerActivity : AppCompatActivity() {
     private var resumed = false
     private var processingBarcode = false
+    private var expandedLotTable = false
     private var acceptanceTone: ToneGenerator? = null
     private val scanReadinessListener = ViewTreeObserver.OnPreDrawListener {
         refreshScanReadiness()
         true
+    }
+
+    override fun onContentChanged() {
+        super.onContentChanged()
+        configureScanInput(R.id.EditTextBarcode)
+        configureScanInput(R.id.EditTextCartonNo)
+    }
+
+    private fun configureScanInput(id: Int) {
+        val input = findViewById<EditText>(id) ?: return
+        input.showSoftInputOnFocus = false
+        ViewCompat.setOnApplyWindowInsetsListener(input) { view, insets ->
+            val ime = WindowInsetsCompat.Type.ime()
+            if (view.hasFocus() && insets.isVisible(ime)) {
+                // An input method can request visibility after a hardware key changes focus.
+                view.post {
+                    if (view.hasFocus() && view.hasWindowFocus()) {
+                        WindowCompat.getInsetsController(window, view).hide(ime)
+                    }
+                }
+            }
+            insets
+        }
     }
 
     override fun onStart() {
@@ -68,8 +98,37 @@ abstract class ScannerActivity : AppCompatActivity() {
         }
     }
 
-    protected fun playScanAccepted() {
-        KeyenceScanner.playAcceptedBeep(applicationContext, ::playAndroidTone)
+    protected fun fitLotTable(rowCount: Int, footerId: Int) {
+        val expanded = rowCount >= 12 && resources.configuration.screenHeightDp < 560
+        if (expanded == expandedLotTable) return
+        expandedLotTable = expanded
+
+        val density = resources.displayMetrics.density
+        val header = findViewById<View>(R.id.workflow_header)
+        val headerPadding = ((if (expanded) 3 else 8) * density).roundToInt()
+        header.minimumHeight = ((if (expanded) 32 else 52) * density).roundToInt()
+        header.setPaddingRelative(header.paddingStart, headerPadding, header.paddingEnd, headerPadding)
+
+        val footer = findViewById<View>(footerId)
+        val footerPadding = ((if (expanded) 0 else 7) * density).roundToInt()
+        footer.setPaddingRelative(footer.paddingStart, footerPadding, footer.paddingEnd, footerPadding)
+
+        val insets = WindowCompat.getInsetsController(window, window.decorView)
+        if (expanded) {
+            insets.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            insets.hide(WindowInsetsCompat.Type.systemBars())
+        } else {
+            insets.show(WindowInsetsCompat.Type.systemBars())
+            insets.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+        }
+    }
+
+    protected fun playScanAccepted(completed: Boolean = false) {
+        playScanFeedback(
+            completed,
+            playCompletion = { playScannerNoticeSound(applicationContext, ScannerNoticeSound.COMPLETION) },
+            playAccepted = { KeyenceScanner.playAcceptedBeep(applicationContext, ::playAndroidTone) },
+        )
     }
 
     private fun playAndroidTone() {

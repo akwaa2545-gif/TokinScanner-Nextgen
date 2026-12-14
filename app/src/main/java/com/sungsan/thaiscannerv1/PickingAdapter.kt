@@ -1,57 +1,106 @@
 package com.sungsan.thaiscannerv1
 
-import android.annotation.SuppressLint
-import android.graphics.Color
-import android.provider.CalendarContract.Colors
+import android.graphics.drawable.LayerDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import java.util.Locale
 
-class PickingAdapter(var pickingList:ArrayList<PickingList>): RecyclerView.Adapter<PickingAdapter.PickViewHolder>() {
+class PickingAdapter(var pickingList: ArrayList<PickingList>) :
+    RecyclerView.Adapter<PickingAdapter.PickViewHolder>() {
+
+    private var latestPosition = RecyclerView.NO_POSITION
+
     class PickViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val pk_SeqNo: TextView = itemView.findViewById(R.id.pk_SeqNo)
         val pk_LotNo: TextView = itemView.findViewById(R.id.pk_LotNo)
         val pk_ReqQty: TextView = itemView.findViewById(R.id.pk_ReqQty)
         val pk_PickQty: TextView = itemView.findViewById(R.id.pk_PickQty)
         val pk_RemainQty: TextView = itemView.findViewById(R.id.pk_RemainQty)
+
+        private val values = listOf(pk_SeqNo, pk_LotNo, pk_ReqQty, pk_PickQty, pk_RemainQty)
+
+        fun setValueColor(color: Int) {
+            values.forEach { it.setTextColor(color) }
+        }
+    }
+
+    override fun onAttachedToRecyclerView(recyclerView: RecyclerView) {
+        super.onAttachedToRecyclerView(recyclerView)
+        val screen = recyclerView.rootView
+        val request = screen.findViewById<TextView>(R.id.tv_pk_no)?.text?.toString().orEmpty()
+        val carton = screen.findViewById<TextView>(R.id.tv_CartonNo)
+            ?: screen.findViewById<TextView>(R.id.tv_carton_no)
+        val job = Job(
+            request,
+            carton?.text?.toString().orEmpty(),
+            screen.findViewById<TextView>(R.id.tv_part_no)?.text?.toString().orEmpty()
+        )
+        val quantities = pickingList.associate { it.key() to it.PickQty }
+        val previous = recyclerView.getTag(R.id.pick_pack_previous_lots) as? LotSnapshot
+        recyclerView.setTag(R.id.pick_pack_previous_lots, LotSnapshot(job, quantities))
+        latestPosition = RecyclerView.NO_POSITION
+
+        if (previous == null || request.isBlank() || previous.job != job ||
+            previous.quantities.keys != quantities.keys
+        ) return
+
+        val changed = pickingList.indexOfFirst { it.PickQty > previous.quantities.getValue(it.key()) }
+        if (changed >= 0) {
+            latestPosition = changed
+            recyclerView.post {
+                if (recyclerView.adapter === this && changed < itemCount) {
+                    recyclerView.scrollToPosition(changed)
+                }
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PickViewHolder {
-        val itemView =
-            LayoutInflater.from(parent.context).inflate(R.layout.packing_list, parent, false)
+        val itemView = LayoutInflater.from(parent.context).inflate(R.layout.packing_list, parent, false)
         return PickViewHolder(itemView)
     }
 
-    override fun getItemCount(): Int {
-        return pickingList.size
-    }
+    override fun getItemCount(): Int = pickingList.size
 
     override fun onBindViewHolder(holder: PickViewHolder, position: Int) {
-        val currentItem = pickingList[position]
-        val Red =  "#FF1744"
-        val Teal800 = "#00695C"
-        holder.pk_SeqNo.text = currentItem.SeqNo.toString()
-        holder.pk_LotNo.text = currentItem.LotNo
-        holder.pk_ReqQty.text = "%,d".format(Locale.US,currentItem.ReqQty)
-        holder.pk_PickQty.text = "%,d".format(Locale.US,currentItem.PickQty)
-        holder.pk_RemainQty.text = "%,d".format(Locale.US,currentItem.RemainQty)
-        if (currentItem.RemainQty.toInt() == 0){
-            holder.pk_SeqNo.setTextColor(Color.parseColor(Teal800))
-            holder.pk_LotNo.setTextColor(Color.parseColor(Teal800))
-            holder.pk_ReqQty.setTextColor(Color.parseColor(Teal800))
-            holder.pk_PickQty.setTextColor(Color.parseColor(Teal800))
-            holder.pk_RemainQty.setTextColor(Color.parseColor(Teal800))
+        val lot = pickingList[position]
+        holder.pk_SeqNo.text = lot.SeqNo.toString()
+        holder.pk_LotNo.text = lot.LotNo
+        holder.pk_ReqQty.text = quantity(lot.ReqQty)
+        holder.pk_PickQty.text = quantity(lot.PickQty)
+        holder.pk_RemainQty.text = quantity(lot.RemainQty)
+
+        val completed = lot.RemainQty == 0
+        val label = when {
+            completed -> R.string.pick_pack_lot_done
+            lot.PickQty > 0 -> R.string.pick_pack_lot_partial
+            else -> R.string.pick_pack_lot_pending
         }
-        else
-        {
-            holder.pk_SeqNo.setTextColor(Color.parseColor(Red))
-            holder.pk_LotNo.setTextColor(Color.parseColor(Red))
-            holder.pk_ReqQty.setTextColor(Color.parseColor(Red))
-            holder.pk_PickQty.setTextColor(Color.parseColor(Red))
-            holder.pk_RemainQty.setTextColor(Color.parseColor(Red))
+        val context = holder.itemView.context
+        holder.pk_LotNo.contentDescription = lot.LotNo + ", " + context.getString(label)
+        val valueTint = if (completed) R.color.Teal800 else R.color.ui_error
+        holder.setValueColor(ContextCompat.getColor(context, valueTint))
+        val rowBackground = if (position == latestPosition) {
+            R.drawable.pick_pack_last_lot_row
+        } else {
+            R.drawable.pick_pack_lot_row
         }
+        val rowFill = if (completed) R.color.pick_pack_lot_complete_fill else R.color.pick_pack_lot_open_fill
+        holder.itemView.setBackgroundResource(rowBackground)
+        val background = holder.itemView.background.mutate() as LayerDrawable
+        background.findDrawableByLayerId(R.id.pick_pack_lot_fill)
+            .setTint(ContextCompat.getColor(context, rowFill))
     }
+
+    private fun quantity(value: Int): String = "%,d".format(Locale.US, value)
+
+    private fun PickingList.key(): Pair<Int, String> = SeqNo to LotNo
+
+    private data class Job(val request: String, val carton: String, val part: String)
+
+    private data class LotSnapshot(val job: Job, val quantities: Map<Pair<Int, String>, Int>)
 }

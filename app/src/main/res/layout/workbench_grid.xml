@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/grid_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#F8F8F8"
+    android:orientation="vertical"
+    android:padding="@dimen/workbench_grid_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_inventory"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:contentDescription="FG Product"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_barcode_reader"
+                    app:tint="@color/DeepOrange500" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="FG Product"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_Picking"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/workbench_tile_gap"
+            android:clickable="true"
+            android:contentDescription="Picking"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_shopping_cart"
+                    app:tint="@color/Blue800" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="Picking"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_Packing"
+            android:layout_width="0dp"
+            android:layout_marginStart="@dimen/workbench_tile_gap"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:contentDescription="Packing"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_archive_24"
+                    app:tint="@color/Blue800" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="Packing"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/workbench_tile_gap"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_Mat"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:contentDescription="Anode Mat"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_list_alt_check"
+                    app:tint="@color/Teal900" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="Anode Mat"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_Label"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/workbench_tile_gap"
+            android:clickable="true"
+            android:contentDescription="PLP Check"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_qr_code_2"
+                    app:tint="@color/Teal900" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="PLP Check"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardView_Exit"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/workbench_tile_height"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/workbench_tile_gap"
+            android:clickable="true"
+            android:contentDescription="Exit"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/ui_paper"
+            app:cardCornerRadius="6dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#949494"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="vertical"
+                android:padding="4dp">
+
+                <ImageView
+                    android:layout_width="@dimen/workbench_tile_icon_size"
+                    android:layout_height="@dimen/workbench_tile_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_exit_from_app"
+                    app:tint="@color/DeepOrange500" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/lato_regular"
+                    android:gravity="center"
+                    android:text="Exit"
+                    android:textColor="@color/ui_ink"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</LinearLayout>

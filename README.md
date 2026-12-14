@@ -1,6 +1,6 @@
 # Tokin Scanner
 
-This Android project is the Cross-Request baseline for the Keyence BT-A500, before the planned UI redesign.
+Tokin Scanner is an Android app for the Keyence BT-A500. It includes barcode workflows for Product Counting, Picking, Packing, Anode Material, and PLP Label Confirmation.
 
 ## Build
 
@@ -21,3 +21,8 @@ tokin.db.password=
 ```
 
 Database connections remain unavailable until the relevant values are configured. Builds made with credentials contain those values and should stay within the authorized deployment environment.
+
+## Assets
+
+- The Workbench and scan screens use [Lato](https://github.com/google/fonts/tree/main/ofl/lato). Its SIL Open Font License is in the app's assets.
+- The [startup chime](https://sfxmint.com/sounds/ui-app-open-33) is SFXMint's two-note sound #33 under CC0.

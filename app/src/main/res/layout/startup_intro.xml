@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/startup_intro"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/startup_intro_background"
+    android:focusableInTouchMode="true"
+    android:importantForAccessibility="noHideDescendants">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clipChildren="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="156dp"
+            android:layout_height="238dp"
+            android:clipChildren="false">
+
+            <ImageView
+                android:id="@+id/startup_scan_ray"
+                android:layout_width="86dp"
+                android:layout_height="20dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="43dp"
+                android:alpha="0"
+                android:src="@drawable/startup_scan_ray" />
+
+            <FrameLayout
+                android:id="@+id/startup_barcode_target"
+                android:layout_width="98dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/startup_barcode_target">
+
+                <View
+                    android:id="@+id/startup_scan_beam"
+                    android:layout_width="76dp"
+                    android:layout_height="2dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:alpha="0"
+                    android:background="#258DE4" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/startup_scanner"
+                android:layout_width="76dp"
+                android:layout_height="176dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="62dp">
+
+                <ImageView
+                    android:layout_width="229dp"
+                    android:layout_height="229dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="-27dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/startup_scanner_photo" />
+
+                <View
+                    android:id="@+id/startup_scan_trigger"
+                    android:layout_width="14dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="94dp"
+                    android:alpha="0"
+                    android:background="#D0EDFF" />
+
+                <ImageView
+                    android:id="@+id/startup_scan_read"
+                    android:layout_width="20dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="45dp"
+                    android:alpha="0"
+                    android:src="@drawable/startup_scan_read" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <ImageView
+            android:id="@+id/startup_logo"
+            android:layout_width="132dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:alpha="0"
+            android:scaleType="fitCenter"
+            android:src="@drawable/tokin_logo"
+            android:tint="@color/ui_header" />
+    </LinearLayout>
+</FrameLayout>
