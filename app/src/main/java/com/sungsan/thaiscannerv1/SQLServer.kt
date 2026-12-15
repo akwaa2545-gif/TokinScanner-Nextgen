@@ -2,62 +2,26 @@ package com.sungsan.thaiscannerv1
 
 import android.os.StrictMode
 import java.sql.Connection
-import java.sql.DriverManager
+
 import java.sql.PreparedStatement
 import java.sql.SQLException
 
 class SQLServer {
-    private val host = BuildConfig.DB_HOST
-    private val port = 1433
-    private val dbName1 = BuildConfig.DB_PRODUCTION
-    private val dbName2 = BuildConfig.DB_WAREHOUSE
-    private val usrName = BuildConfig.DB_USER
-    private val password = BuildConfig.DB_PASSWORD
+    fun SQLProdConn(): Connection? = openDatabase(false)
 
-    fun SQLProdConn(): Connection? {
-        if (host.isBlank() || dbName1.isBlank() || usrName.isBlank() || password.isBlank()) return null
+    fun SQLWHConn(): Connection? = openDatabase(true)
 
-        var conn: Connection? = null
-        var connStr: String? = null
-
+    private fun openDatabase(warehouse: Boolean): Connection? {
+        val settings = DbAccess.read() ?: return null
         StrictMode.ThreadPolicy.Builder().permitAll().build().let {
             StrictMode.setThreadPolicy(it)
         }
-
-        try {
-            Class.forName("net.sourceforge.jtds.jdbc.Driver")
-            connStr = "jdbc:jtds:sqlserver://${host}:${port};" +
-                    "databaseName=${dbName1};user=${usrName};password=${password};"
-            conn = DriverManager.getConnection(connStr)
-
-        } catch (e: SQLException) {
-            conn = null
+        return try {
+            settings.connect(warehouse)
+        } catch (error: SQLException) {
+            null
         }
-        return conn
     }
-
-    fun SQLWHConn(): Connection? {
-        if (host.isBlank() || dbName2.isBlank() || usrName.isBlank() || password.isBlank()) return null
-
-        var conn: Connection? = null
-        var connStr: String? = null
-
-        StrictMode.ThreadPolicy.Builder().permitAll().build().let {
-            StrictMode.setThreadPolicy(it)
-        }
-
-        try {
-            Class.forName("net.sourceforge.jtds.jdbc.Driver")
-            connStr = "jdbc:jtds:sqlserver://${host}:${port};" +
-                    "databaseName=${dbName2};user=${usrName};password=${password};"
-            conn = DriverManager.getConnection(connStr)
-
-        } catch (e: SQLException) {
-            conn = null
-        }
-        return conn
-    }
-
 
     fun checkPackingReq(conn: Connection, requestNo:String): Boolean {
         val statement = conn.createStatement()

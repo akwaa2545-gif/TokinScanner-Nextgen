@@ -1,4 +1,7 @@
 import java.util.Properties
+import java.net.URI
+import java.security.cert.CertificateFactory
+import java.util.Base64
 
 plugins {
     alias(libs.plugins.android.application)
@@ -16,6 +19,28 @@ fun dbConfigValue(key: String): String =
         .replace("\n", "\\n")
         .replace("\t", "\\t")
         .let { "\"$it\"" }
+
+// Optional private distribution. Only public TLS material is embedded.
+val updateOrigin = providers.gradleProperty("tokinOtaOrigin").orNull ?: "github"
+val updateCert = providers.gradleProperty("tokinOtaCertificate").orNull
+val nextgenCode = providers.gradleProperty("tokinNextgenCode").orNull?.toInt()
+    ?: if (updateOrigin == "github") 2 else 3
+if (updateOrigin == "github") {
+    require(updateCert == null)
+} else {
+    val origin = URI.create(updateOrigin)
+    require(origin.scheme == "https" && !origin.host.isNullOrEmpty() &&
+        origin.rawUserInfo == null && origin.rawPath == "" && origin.rawQuery == null &&
+        origin.rawFragment == null && !updateOrigin.endsWith(':') &&
+        (origin.port == -1 || origin.port in 1..65535))
+    require(nextgenCode >= 3)
+}
+require(nextgenCode in 1..2100000000)
+val updateTrust = updateCert?.let { path ->
+    rootProject.file(path).inputStream().use {
+        Base64.getEncoder().encodeToString(CertificateFactory.getInstance("X.509").generateCertificate(it).encoded)
+    }
+} ?: "system"
 
 android {
     namespace = "com.sungsan.thaiscannerv1"
@@ -66,6 +91,14 @@ android {
         // Independent installation alongside the original scanner on the same handheld.
         create("nextgen") {
             initWith(getByName("release"))
+            resValue("string", "ota_origin", updateOrigin)
+            resValue("string", "ota_cert", updateTrust)
+            // Device provisioning is the only source of NextGen database settings.
+            buildConfigField("String", "DB_HOST", "\"\"")
+            buildConfigField("String", "DB_PRODUCTION", "\"\"")
+            buildConfigField("String", "DB_WAREHOUSE", "\"\"")
+            buildConfigField("String", "DB_USER", "\"\"")
+            buildConfigField("String", "DB_PASSWORD", "\"\"")
             applicationIdSuffix = ".nextgen"
             versionNameSuffix = "-nextgen"
             matchingFallbacks += "release"
@@ -84,11 +117,19 @@ android {
     }
 }
 
+// Only NextGen can receive OTA updates.
+androidComponents {
+    onVariants(selector().withBuildType("nextgen")) { variant ->
+        variant.outputs.forEach { it.versionCode.set(nextgenCode) }
+    }
+}
+
 val keyenceSdkJar = providers.gradleProperty("keyenceSdkJar").orNull
     ?: localProperties.getProperty("keyence.sdk.jar")
     ?: "libs/keyence-sdk.jar"
 
 dependencies {
+    add("nextgenImplementation", "com.google.code.gson:gson:2.11.0")
     implementation(files(keyenceSdkJar))
 
     implementation(libs.androidx.core.ktx)

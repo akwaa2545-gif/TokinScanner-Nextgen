@@ -1,0 +1,8 @@
+<resources>
+    <style name="TokinCountPlpHead" parent="TokinCountPlpHeadBase">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="TokinCountPlpGroupHead" parent="TokinCountPlpGroupHeadBase">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+</resources>

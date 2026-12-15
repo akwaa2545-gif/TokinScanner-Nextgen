@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="db_setup_title">Setup required</string>
+    <string name="db_setup_help">Contact IT for USB setup.</string>
+    <string name="activate_help">Get a one-time QR code from NextGen Admin.</string>
+    <string name="activate_open">Scan activation QR</string>
+    <string name="activate_hint">Scan QR here</string>
+    <string name="activate_invalid">Wrong code. Scan the activation QR.</string>
+    <string name="activate_check">Checking setup…</string>
+    <string name="activate_failed">Check Wi-Fi and scan a new QR.</string>
+    <string name="activate_database">Database check failed. Ask IT for a new QR.</string>
+    <string name="activate_done">Done</string>
+    <string name="ota_check">Checking for updates</string>
+    <string name="ota_build">Build %1$d</string>
+    <string name="ota_required">Update available</string>
+    <string name="ota_version">Build %1$d → %2$d</string>
+    <string name="ota_downloading">Downloading · %1$d%%</string>
+    <string name="ota_error">Update failed</string>
+    <string name="ota_help">Check Wi-Fi and retry. If this continues, contact IT.</string>
+    <string name="ota_permission">Allow installs from Tokin NextGen, then return here.</string>
+    <string name="ota_allow">Settings</string>
+    <string name="ota_install">Install update</string>
+    <string name="ota_retry">Retry</string>
+    <string name="ota_later">Later</string>
+    <string name="ota_status">Update status</string>
+    <string name="ota_current">Up to date</string>
+    <string name="ota_unknown">Unable to check</string>
+    <string name="ota_refresh">Check for updates</string>
+    <color name="ota_current">#08734F</color>
+</resources>

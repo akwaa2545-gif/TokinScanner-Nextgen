@@ -500,13 +500,9 @@ class PackingActivity : ScannerActivity() {
             }
         }
         //================================================================================================
-        btn_clearData.setOnClickListener() {
-            if (LotCnt > 0 && TotalPickQTy == TotalQTy) {
-                Sound("Beep")
-                Dialog("Confirmation!", "Are you sure you want to clear the data?", 3)
-            } else {
-                ClearAllData()
-            }
+        btn_clearData.setOnClickListener {
+            Sound("Beep")
+            Dialog("Confirmation", "Clear all packing data?", 3)
         }
         //================================================================================================
         btn_saveData.setOnClickListener()
@@ -618,6 +614,7 @@ class PackingActivity : ScannerActivity() {
 
         if (Opt == 3)
         {
+            builder.setCancelable(true)
             builder.setNegativeButton("Yes") { dialog, which ->
                 ClearAllData()
                 dialog.dismiss()
