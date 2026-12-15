@@ -61,6 +61,7 @@ class ActivationActivity : ScannerActivity() {
         })
         if (status == SetupStatus.DONE) {
             playScanAccepted()
+            KeyenceScanner.activationComplete()
             finish()
         }
     }

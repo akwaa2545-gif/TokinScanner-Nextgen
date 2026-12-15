@@ -4,7 +4,10 @@ Tokin NextGen is an Android scanner app for the KEYENCE BT-A500. It supports Pro
 
 [System architecture and six Mermaid diagrams](https://github.com/akwaa2545-gif/NextgentVersion-Control/blob/main/docs/NextGen-System-Architecture.md) explain the scanner, SQL connections, QR activation and private update service. See the [dashboard repository](https://github.com/akwaa2545-gif/NextgentVersion-Control) for the Windows server and operator tools.
 
-## Build 7 source
+## Build 8 source
+
+- After QR activation, NextGen refreshes the reader when the first scan field has focus. If setup fails after an update, it retries automatically and reconnects when the reader holds no app lock and has no saved sound settings.
+- NextGen releases the reader when the Android installer takes focus and reacquires it if the operator cancels. The trigger stays disabled on Workbench.
 
 - Regular NextGen waits for 60 seconds of inactivity on a focused Workbench before checking for an update. It checks focus and input again when the response arrives. Automatic prompts stay off scan screens and Options.
 - **Later** returns to Workbench and defers automatic prompts for this app session. Tap **Options → Update status** for an immediate check.
@@ -22,12 +25,12 @@ if (!$env:TOKIN_OTA_ORIGIN -or !$env:TOKIN_OTA_CERTIFICATE) {
     throw 'Set the private HTTPS origin and public certificate path first.'
 }
 .\gradlew.bat --offline :app:assembleNextgen :app:testNextgenUnitTest :app:lintNextgen `
-    "-PtokinNextgenCode=7" `
+    "-PtokinNextgenCode=8" `
     "-PtokinOtaOrigin=$env:TOKIN_OTA_ORIGIN" `
     "-PtokinOtaCertificate=$env:TOKIN_OTA_CERTIFICATE"
 ```
 
-Omit `--offline` on the first build if Gradle needs to download dependencies. The build number is supplied explicitly. The default Gradle values support older channels and do not select build 7 automatically.
+Omit `--offline` on the first build if Gradle needs to download dependencies. Pass the build number explicitly. The default Gradle values support older channels.
 
 The output is `app/build/outputs/apk/nextgen/Tokin-NextGen.apk`. Its application ID is `com.sungsan.thaiscannerv1.nextgen`. This project uses the local Android debug signing configuration. Before staging any release, match the existing fleet signer and verify the package ID, version code and digest. An APK built with a different signing key cannot update an installed copy.
 

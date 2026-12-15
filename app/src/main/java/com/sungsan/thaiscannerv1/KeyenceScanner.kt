@@ -12,6 +12,7 @@ import com.keyence.autoid.sdk.scan.ScanManager
 import com.keyence.autoid.sdk.scan.scanparams.UserFeedback
 import com.keyence.autoid.sdk.scan.scanparams.userfeedback.FeedbackParams
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 internal object KeyenceScanner {
     private val supported = listOf(Build.MODEL, Build.DEVICE, Build.PRODUCT)
@@ -20,42 +21,62 @@ internal object KeyenceScanner {
     init {
         Log.i(TAG, "BT-A500 SDK detection: supported=$supported, model=${Build.MODEL}")
     }
-    private val executor = Executors.newSingleThreadExecutor()
+    private val executor = Executors.newSingleThreadScheduledExecutor()
     private var startedActivities = 0
     @Volatile private var ready = false
     private var session: KeyenceScannerSession? = null
+    private var recovery: ScannerRecovery? = null
 
     fun attach(context: Context) {
         if (!supported || ++startedActivities != 1) return
         val app = context.applicationContext
         executor.execute {
-            try {
-                val manager = ScanManager.createScanManager(app)
-                if (manager == null) {
-                    reportUnavailable(app)
-                } else {
-                    val opened = KeyenceScannerSession(manager, isReady = { ready }) {
-                        reportUnavailable(app)
-                    }
-                    session = opened
-                    opened.start()
-                }
-            } catch (error: RuntimeException) {
-                Log.e(TAG, "Could not initialize the scanner", error)
-                reportUnavailable(app)
-            }
+            recovery = ScannerRecovery(
+                focused = { ready },
+                apply = { allow, renew -> sync(app, allow, renew) },
+                schedule = { delay, task -> executor.schedule({ task() }, delay, TimeUnit.MILLISECONDS) },
+                unavailable = { reportUnavailable(app) },
+            ).also { it.request(false) }
         }
+    }
+
+    fun activationComplete() {
+        if (supported) executor.execute { recovery?.activated() }
     }
 
     fun allowReading(allowed: Boolean) {
         if (!supported || ready == allowed) return
         ready = allowed
-        executor.execute {
-            try {
-                session?.update(allowed)
-            } catch (error: RuntimeException) {
-                Log.e(TAG, "Could not update the scanner trigger", error)
+        executor.execute { recovery?.request(allowed) }
+    }
+
+    private fun sync(app: Context, allow: Boolean, renew: Boolean): Boolean {
+        try {
+            val current = session ?: run {
+                val manager = ScanManager.createScanManager(app) ?: return false
+                KeyenceScannerSession(manager).also { session = it }
             }
+            return current.update(allow, renew) { ready }
+        } catch (error: RuntimeException) {
+            Log.w(TAG, "Reader service not ready", error)
+            return false
+        } finally {
+            // After APK replacement the first manager can reject both configuration and lock.
+            // Reconnect on the next retry only if this handle owns nothing to restore.
+            if (session?.needsRebind == true) {
+                Log.w(TAG, "Releasing unconfigured reader for reconnect")
+                closeSession()
+            }
+        }
+    }
+
+    private fun closeSession() {
+        val closing = session
+        session = null
+        try {
+            closing?.close()
+        } catch (error: RuntimeException) {
+            Log.e(TAG, "Could not release the scanner", error)
         }
     }
 
@@ -86,13 +107,9 @@ internal object KeyenceScanner {
         if (!supported || --startedActivities != 0) return
         ready = false
         executor.execute {
-            val closing = session
-            session = null
-            try {
-                closing?.close()
-            } catch (error: RuntimeException) {
-                Log.e(TAG, "Could not release the scanner", error)
-            }
+            recovery?.stop()
+            recovery = null
+            closeSession()
         }
     }
 
@@ -113,58 +130,47 @@ internal fun isBtA500Model(name: String): Boolean =
 
 private class KeyenceScannerSession(
     private val manager: ScanManager,
-    private val isReady: () -> Boolean,
-    private val onUnavailable: () -> Unit,
 ) {
     private val gate = ScannerTriggerGate(manager::lockScanner, manager::unlockScanner)
     private var previousSounds: List<FeedbackParams.SoundType>? = null
     private var notification: Notification? = null
-
-    private var failureReported = false
-
-    fun start() {
-        try {
-            if (!muteReadSounds()) reportFailure()
-        } catch (error: RuntimeException) {
-            Log.e(TAG, "Could not configure scanner sound", error)
-            reportFailure()
-        } finally {
-            update(false)
-        }
-    }
+    val needsRebind: Boolean get() = gate.needsRebind(configured = previousSounds != null)
 
     private fun muteReadSounds(): Boolean {
         val feedback = UserFeedback()
         if (manager.getConfig(feedback) != SdkStatus.SUCCESS) return false
 
         val sounds = feedback.channels().map { it.sound }
+        if (previousSounds != null && sounds.all { it == FeedbackParams.SoundType.DISABLE }) return true
         feedback.channels().forEach { it.sound = FeedbackParams.SoundType.DISABLE }
         if (manager.setConfig(feedback) != SdkStatus.SUCCESS) return false
 
-        previousSounds = sounds
+        if (previousSounds == null) previousSounds = sounds
         return true
     }
 
-    fun update(ready: Boolean) {
-        val allowTrigger = ready && previousSounds != null
-        if (!changeTrigger(allowTrigger) { !allowTrigger || isReady() }) {
-            Log.w(TAG, "The scanner service did not change the trigger state")
-            reportFailure()
-        } else if (!allowTrigger || isReady()) {
-            Log.i(TAG, "Scanner trigger readiness applied: ready=$allowTrigger")
+    fun update(allow: Boolean, renew: Boolean, isReady: () -> Boolean): Boolean {
+        // Keep ownership of the QR session's lock until the SDK confirms the unlock.
+        // KEYENCE rejects configuration changes while the scanner is locked.
+        if (previousSounds == null || renew) {
+            if (gate.lockedByApp) {
+                // Reading is already blocked. Defer configuration until a scan field is ready.
+                if (!allow || !isReady()) return true
+                if (!gate.update(true)) return false
+            }
+            var configured = false
+            try {
+                configured = muteReadSounds()
+                if (!configured) return false
+            } finally {
+                if (!configured) gate.update(false)
+            }
         }
-    }
-
-    private fun changeTrigger(ready: Boolean, stillNeeded: () -> Boolean = { true }): Boolean {
-        if (!stillNeeded() || gate.update(ready)) return true
-        Thread.sleep(40)
-        return !stillNeeded() || gate.update(ready)
-    }
-
-    private fun reportFailure() {
-        if (failureReported) return
-        failureReported = true
-        onUnavailable()
+        val desired = allow && isReady()
+        if (!gate.update(desired)) return false
+        if (desired && !isReady()) return gate.update(false)
+        Log.i(TAG, "Scanner trigger readiness applied: ready=$desired")
+        return true
     }
 
     fun playAcceptedBeep(context: Context): Boolean {
@@ -175,9 +181,9 @@ private class KeyenceScannerSession(
 
     fun close() {
         try {
-            val unlocked = changeTrigger(true)
-            if (!unlocked) Log.w(TAG, "The scanner service did not unlock the trigger")
-            previousSounds?.let(::restoreSounds)
+            if (!gate.update(true)) Thread.sleep(40)
+            if (gate.update(true)) previousSounds?.let(::restoreSounds)
+            else Log.w(TAG, "The scanner service did not unlock the trigger")
         } finally {
             try {
                 notification?.releaseNotification()

@@ -179,6 +179,8 @@ internal class WorkbenchUpdate(
     }
 
     override fun onPause(owner: LifecycleOwner) {
+        // The installer can replace our process before a translucent window triggers onStop.
+        if (returningFrom == External.INSTALLER) activity.releaseReaderForInstall()
         active = false
         idle?.stop()
         generation++

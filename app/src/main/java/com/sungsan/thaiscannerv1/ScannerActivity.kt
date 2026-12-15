@@ -15,6 +15,10 @@ import androidx.core.view.WindowInsetsControllerCompat
 import kotlin.math.roundToInt
 
 abstract class ScannerActivity : AppCompatActivity() {
+    private val reader = ScannerAttachment(
+        attach = { KeyenceScanner.attach(applicationContext) },
+        detach = KeyenceScanner::detach,
+    )
     private var resumed = false
     private var processingBarcode = false
     private var expandedLotTable = false
@@ -49,12 +53,13 @@ abstract class ScannerActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        KeyenceScanner.attach(applicationContext)
+        reader.start()
         window.decorView.viewTreeObserver.addOnPreDrawListener(scanReadinessListener)
     }
 
     override fun onResume() {
         super.onResume()
+        reader.start()
         resumed = true
         refreshScanReadiness()
     }
@@ -65,9 +70,11 @@ abstract class ScannerActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    internal fun releaseReaderForInstall() = reader.stop()
+
     override fun onStop() {
         window.decorView.viewTreeObserver.removeOnPreDrawListener(scanReadinessListener)
-        KeyenceScanner.detach()
+        reader.stop()
         super.onStop()
     }
 

@@ -4,7 +4,10 @@ internal class ScannerTriggerGate(
     private val lock: () -> Boolean,
     private val unlock: () -> Boolean,
 ) {
-    private var lockedByApp = false
+    var lockedByApp = false
+        private set
+
+    fun needsRebind(configured: Boolean): Boolean = !configured && !lockedByApp
 
     fun update(ready: Boolean): Boolean {
         val shouldLock = !ready
